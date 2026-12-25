@@ -1,39 +1,157 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сабка: шесть первых экранов</title>
-<meta name="color-scheme" content="light only"><link rel="icon" href="data:,"><link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сабка: три лендинга</title>
+<meta name="description" content="Три полных черновика нового лендинга Сабки"><meta name="color-scheme" content="light only"><link rel="icon" href="data:,"><link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Akt;src:url(font.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--ink:#121316;--ground:#dcdee2;--gut:32px;--gap:20px;--r:10px;--out:cubic-bezier(.23,1,.32,1)}
+:root{--ink:#121316;--soft:#50535a;--ground:#dcdee2;--paper:#fff;--ok:#0a6b3c;--gut:32px;--out:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/26px Akt,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{min-height:100svh;max-width:1640px;margin:0 auto;padding:28px var(--gut);display:flex;flex-direction:column;justify-content:center;gap:28px}
-h1,p,ul{margin:0;padding:0}
-ul{list-style:none}
-h1{font-size:clamp(36px,4.3vw,70px);line-height:1.02;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
-header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 48px;align-items:end}
-header p{max-width:50ch;text-wrap:pretty}
-header a{color:inherit;font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
-.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.six a{display:block;color:inherit;text-decoration:none;border-radius:var(--r);transition:transform .25s var(--out)}
-.six img{display:block;width:100%;height:auto;border-radius:var(--r)}
-.six b{display:block;margin-top:8px;font-weight:600;font-size:18px;line-height:24px}
-a:focus-visible{outline:3px solid #1463ff;outline-offset:3px;border-radius:var(--r)}
-@media(hover:hover) and (pointer:fine){.six a:hover{transform:translateY(-3px)}}
-.six a:active{transform:scale(.99)}
-@media(max-width:860px){:root{--gut:16px;--gap:16px}header{grid-template-columns:minmax(0,1fr)}main{justify-content:flex-start}.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.six{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.six a{transition:none}}
+main>section:not(.one),.in{max-width:1640px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(38px,4.6vw,76px);line-height:1}
+h2{font-size:clamp(34px,4.2vw,64px);line-height:1.02}
+h3{font-weight:600;font-size:22px;line-height:28px;margin:48px 0 16px}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid #1463ff;outline-offset:3px;border-radius:8px}
+
+/* a tall picture of the whole page rides up and down inside its frame */
+.roll{--fh:clamp(360px,100svh - 384px,660px);display:block;height:var(--fh);border-radius:14px;overflow:clip /* the picture is many screens tall */;background:#fff}
+.roll img{width:100%;animation:roll var(--s) linear infinite alternate;animation-play-state:paused;will-change:transform}
+.roll.is-on img{animation-play-state:running}
+@keyframes roll{0%,4%{transform:none}96%,to{transform:translateY(calc(-100% + var(--fh)))}}
+.roll--m{--fh:520px;width:240px;border-radius:26px}
+
+.top{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:28px;padding-top:28px;padding-bottom:28px}
+.top header,.one header,.home header,.six header{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 48px;align-items:end}
+.top header p{font-size:19px;line-height:28px;max-width:54ch;text-wrap:pretty}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.page{display:block;border-radius:14px;transition:transform .3s var(--out)}
+@media(hover:hover) and (pointer:fine){.page:hover{transform:translateY(-4px)}}
+.name{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:26px;line-height:32px}
+.name b{font-weight:600;letter-spacing:-.015em}
+.pick{display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-size:16px;line-height:24px;font-weight:600}
+.tick{width:20px;height:20px;padding:2px;border-radius:6px;background:var(--ok);color:#fff;flex:none}
+.three p{margin-top:4px;min-height:52px;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap;transition:background-color .15s,transform .15s var(--out)}
+.btn.quiet{background:var(--paper);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:#30333a}.btn.quiet:hover{background:#f1f2f4}}
+.how{margin-left:auto;padding:10px 0;font-size:16px;color:var(--soft)}
+@media(hover:hover) and (pointer:fine){.how:hover{color:var(--ink)}}
+
+/* one landing: its own ground, its own letters, the storyboard of the real page */
+.one{padding:112px 0 96px;background:var(--ground);color:var(--on);scroll-margin-top:0}
+.one header{margin-bottom:40px}
+.one h2{font-family:var(--face),Akt,sans-serif;font-size:clamp(56px,8.4vw,136px);line-height:.88;letter-spacing:-.035em}
+.one header p{font-size:22px;line-height:31px;max-width:56ch;text-wrap:pretty}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+.board--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.board a{display:block;border-radius:10px;transition:transform .25s var(--out)}
+.board img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:10px;box-shadow:0 0 0 1px color-mix(in srgb,var(--on) 16%,transparent)}
+@media(hover:hover) and (pointer:fine){.board a:hover{transform:translateY(-3px)}}
+.board b{display:block;margin-top:12px;font-weight:600}
+.board p{font-size:16px;line-height:23px;opacity:.82;text-wrap:pretty}
+.side{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:center;margin-top:72px}
+.phone{display:block;border-radius:26px;box-shadow:0 0 0 7px #0b0c0d,0 0 0 8px color-mix(in srgb,var(--on) 24%,transparent)}
+.side dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}
+dt{font-weight:600;font-size:22px;line-height:28px;margin-bottom:8px}
+dd{max-width:42ch;text-wrap:pretty}
+
+details{margin-top:40px}
+summary{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--out)}
+details[open]>summary::before{transform:translateY(2px) rotate(225deg)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:12px 0 24px}
+.vs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:10px}
+.acc>div>p{font-size:20px;line-height:29px;max-width:74ch;text-wrap:pretty}
+.acc ul{display:grid;gap:12px;margin-top:24px;max-width:1160px}
+.acc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.acc li span{opacity:.72}
+.acc li b{font-weight:400}
+
+.met,.home,.know,.six,.refs,.ask{padding-top:136px}
+.met header{margin-bottom:32px}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 72px;align-items:start}
+.two>ul{display:grid;gap:26px}
+.two li b{font-weight:600;font-size:20px;line-height:27px}
+.two>ul p{max-width:56ch;text-wrap:pretty}
+.chart figcaption b{display:block;font-weight:600;font-size:20px;line-height:27px}
+.chart figcaption span{color:var(--soft)}
+.chart ol{--lab:172px;margin-top:20px;background:linear-gradient(90deg,#c3c6cc 1px,#0000 1px) calc(var(--lab) + 0px) 0/calc((100% - var(--lab) - 52px)*.3125) 100%}
+.chart li{display:grid;grid-template-columns:var(--lab,172px) minmax(0,1fr);align-items:center;height:32px;border-radius:6px}
+.chart li>span{padding-right:14px;text-align:right;color:var(--soft);font-size:16px;white-space:nowrap}
+.chart i{display:flex;align-items:center;gap:10px;font-style:normal;padding-right:52px}
+.chart u{display:block;flex:none;height:18px;min-width:3px;border-radius:0 4px 4px 0;background:#a4a8b0;transition:background-color .15s}
+.chart u.hot{background:var(--ok)}
+.chart i b{font-weight:600;white-space:nowrap}
+.chart li:hover u:not(.hot){background:#7f848d}
+.axis{position:relative;height:24px;margin:6px 52px 0 172px;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.axis span{position:absolute;transform:translateX(-50%)}
+.chart details{margin-top:12px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{padding:5px 28px 5px 0;text-align:left;border-bottom:1px solid #c3c6cc;font-weight:400}
+th{font-weight:600}
+.tip{position:fixed;z-index:9;left:0;top:0;padding:7px 11px;border-radius:9px;background:var(--ink);color:#fff;font-size:15px;line-height:20px;pointer-events:none;white-space:nowrap}
+
+.home header,.six header{margin-bottom:28px}
+.home header p,.six header p{font-size:20px;line-height:29px;max-width:60ch;text-wrap:pretty}
+.states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.states a{display:block;border-radius:12px;transition:transform .25s var(--out)}
+.states img{width:100%;border-radius:12px}
+@media(hover:hover) and (pointer:fine){.states a:hover,.six a:hover{transform:translateY(-3px)}}
+figcaption{margin-top:12px;max-width:46ch;text-wrap:pretty}
+figcaption b{display:block;font-weight:600}
+.chart figcaption{margin:0;max-width:none}
+
+.know ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin-top:32px}
+.know b{display:block;font-weight:600;font-size:20px;line-height:27px;margin-bottom:4px}
+.know span{display:block;max-width:62ch;text-wrap:pretty}
+.six ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.six a{display:block;text-decoration:none;border-radius:8px;transition:transform .25s var(--out)}
+.six img{width:100%;border-radius:8px}
+.six b{display:block;margin-top:8px;font-weight:600}
+.refs details{margin-top:0}
+.refs summary{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.r{font-size:15px;line-height:21px}
+.r img{width:100%;border-radius:8px;margin-bottom:10px}
+.r a{font-weight:600;font-size:17px}
+.r .take{margin-top:6px;color:var(--ok)}
+.ask{padding-bottom:140px}
+.ask p{margin-top:16px;font-size:22px;line-height:31px;max-width:62ch;text-wrap:pretty}
+
+@media(max-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}.side dl{grid-template-columns:minmax(0,1fr)}.six ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+  :root{--gut:16px}
+  .top{justify-content:flex-start}.top header,.one header,.home header,.six header,.two,.acc li,.know ul,.states{grid-template-columns:minmax(0,1fr)}
+  .three{grid-template-columns:minmax(0,1fr);gap:44px}.three p{min-height:0}.roll{--fh:420px}.how{margin-left:0;width:100%}
+  .board,.board--3{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.side{grid-template-columns:minmax(0,1fr);gap:36px;justify-items:center}.roll--m{--fh:480px}
+  .one{padding:72px 0}.met,.home,.know,.six,.refs,.ask{padding-top:88px}
+  .chart ol,.chart li{--lab:124px}.axis{margin-left:124px}.chart li>span{font-size:14px;padding-right:8px}
+  .six ul,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.roll{overflow-y:auto /* no ride: scroll it yourself */}.roll img{animation:none}*{transition-duration:.01ms!important}}
+
+.roll--phone{display:none}.states{grid-template-columns:repeat(2,minmax(0,1fr))}.six{padding-bottom:120px}
+@media(max-width:860px){.roll--wide,[data-phone]{display:none}.roll--phone{display:block;--fh:min(70svh,560px)}.acts .btn{flex:1;justify-content:center;height:52px}.states{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <main>
-<header><h1>Шесть первых экранов для&nbsp;новой Сабки</h1><p>Это черновики: у&nbsp;каждого готов первый экран, продолжения пока нет. Кнопки ведут на&nbsp;sabka.pro, только «Войти» в&nbsp;«Афише» открывает макет <a href="glavnaya.html">рабочей главной</a>.</p></header>
-<ul class="six">
-<li><a href="1-dom.html"><img src="shots/1-dom.webp" width="1440" height="900" alt=""><b>Дом</b></a></li>
-<li><a href="2-zabeg.html"><img src="shots/2-zabeg.webp" width="1440" height="900" alt=""><b>Забег</b></a></li>
-<li><a href="3-afisha.html"><img src="shots/3-afisha.webp" width="1440" height="900" alt=""><b>Афиша</b></a></li>
-<li><a href="4-karta.html"><img src="shots/4-karta.webp" width="1440" height="900" alt=""><b>Карта</b></a></li>
-<li><a href="5-delo.html"><img src="shots/5-delo.webp" width="1440" height="900" alt=""><b>Одно дело</b></a></li>
-<li><a href="6-komanda.html"><img src="shots/6-komanda.webp" width="1440" height="900" alt=""><b>Команда</b></a></li>
-</ul>
+<section class="top"><header><h1>Три лендинга новой Сабки</h1><p>Страницы целые, от первого экрана до подвала. Кнопки ведут на sabka.pro. Это черновики, поисковикам они закрыты.</p></header>
+<ul class="three"><li><a class="page" href="7-vitrina.html" aria-label="Открыть «Витрина»"><span class="roll roll--wide" style="--s:76s"><img src="shots/7-vitrina.webp" width="900" height="7553" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:126s"><img src="shots/7-vitrina-m.webp" width="520" height="16380" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Витрина</b></div><p>Стена из 21 инструмента. Пишешь просьбу, стена поворачивается и отдаёт нужный.</p><div class="acts"><a class="btn" href="7-vitrina.html">Открыть</a><a class="btn quiet" href="7-vitrina.html" data-phone>На&nbsp;телефоне</a></div></li>
+<li><a class="page" href="8-chisto.html" aria-label="Открыть «Чисто»"><span class="roll roll--wide" style="--s:86s"><img src="shots/8-chisto.webp" width="900" height="8578" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:126s"><img src="shots/8-chisto-m.webp" width="520" height="16380" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Чисто</b></div><p>Просьба написана как попало, а выходит готовая вещь: фото, сайт, презентация, таблица.</p><div class="acts"><a class="btn" href="8-chisto.html">Открыть</a><a class="btn quiet" href="8-chisto.html" data-phone>На&nbsp;телефоне</a></div></li>
+<li><a class="page" href="9-okna.html" aria-label="Открыть «Окна»"><span class="roll roll--wide" style="--s:68s"><img src="shots/9-okna.webp" width="900" height="6823" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:110s"><img src="shots/9-okna-m.webp" width="520" height="14358" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Окна</b></div><p>Бросаешь картинку в окно «Видео», и из банки выпрыгивает кит. Дальше сайт, слайды и договор.</p><div class="acts"><a class="btn" href="9-okna.html">Открыть</a><a class="btn quiet" href="9-okna.html" data-phone>На&nbsp;телефоне</a></div></li></ul></section>
+<section class="home"><header><h2>После входа</h2><p>«Витрина» становится рабочей главной: то же поле, те же обложки, сверху последние работы. История чатов живёт внутри «Чата».</p></header><div class="states"><figure><a href="7-glavnaya.html" aria-label="Открыть главную после входа"><img src="shots/glavnaya-in.webp" width="900" height="563" alt="" loading="lazy"></a><figcaption><b>Обычный день</b></figcaption></figure><figure><a href="7-glavnaya.html#release" aria-label="Открыть главную в день новинки"><img src="shots/glavnaya-new.webp" width="900" height="563" alt="" loading="lazy"></a><figcaption><b>День новинки</b></figcaption></figure></div></section>
+<section class="six"><header><h2>Шесть концепций</h2><p>С них началось: у каждой готов только первый экран.</p></header><ul><li><a href="1-dom.html"><img src="shots/1-dom.webp" width="1440" height="900" alt="" loading="lazy"><b>Дом</b></a></li><li><a href="2-zabeg.html"><img src="shots/2-zabeg.webp" width="1440" height="900" alt="" loading="lazy"><b>Забег</b></a></li><li><a href="3-afisha.html"><img src="shots/3-afisha.webp" width="1440" height="900" alt="" loading="lazy"><b>Афиша</b></a></li><li><a href="4-karta.html"><img src="shots/4-karta.webp" width="1440" height="900" alt="" loading="lazy"><b>Карта</b></a></li><li><a href="5-delo.html"><img src="shots/5-delo.webp" width="1440" height="900" alt="" loading="lazy"><b>Одно дело</b></a></li><li><a href="6-komanda.html"><img src="shots/6-komanda.webp" width="1440" height="900" alt="" loading="lazy"><b>Команда</b></a></li></ul></section>
 </main>
+<script>
+for (const a of document.querySelectorAll('[data-phone]')) a.addEventListener('click', (ev) => { const w = window.open(a.href, 'phone', 'popup,width=390,height=844'); if (w) { ev.preventDefault(); w.focus(); } });
+/* длинные снимки едут, только пока их видно */
+const io = new IntersectionObserver((l) => { for (const x of l) x.target.classList.toggle('is-on', x.isIntersecting); }, { threshold: .15 }); document.querySelectorAll('.roll').forEach((r) => io.observe(r));
+</script>
 </body></html>
