@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сабка: шесть первых экранов</title>
+<meta name="color-scheme" content="light only"><link rel="icon" href="data:,"><link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Akt;src:url(font.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--ink:#121316;--ground:#dcdee2;--gut:32px;--gap:20px;--r:10px;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/26px Akt,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100svh;max-width:1640px;margin:0 auto;padding:28px var(--gut);display:flex;flex-direction:column;justify-content:center;gap:28px}
+h1,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1{font-size:clamp(36px,4.3vw,70px);line-height:1.02;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+header{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 48px;align-items:end}
+header p{max-width:50ch;text-wrap:pretty}
+header a{color:inherit;font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.six a{display:block;color:inherit;text-decoration:none;border-radius:var(--r);transition:transform .25s var(--out)}
+.six img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.six b{display:block;margin-top:8px;font-weight:600;font-size:18px;line-height:24px}
+a:focus-visible{outline:3px solid #1463ff;outline-offset:3px;border-radius:var(--r)}
+@media(hover:hover) and (pointer:fine){.six a:hover{transform:translateY(-3px)}}
+.six a:active{transform:scale(.99)}
+@media(max-width:860px){:root{--gut:16px;--gap:16px}header{grid-template-columns:minmax(0,1fr)}main{justify-content:flex-start}.six{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.six{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.six a{transition:none}}
+</style></head><body>
+<main>
+<header><h1>Шесть первых экранов для&nbsp;новой Сабки</h1><p>Это черновики: у&nbsp;каждого готов первый экран, продолжения пока нет. Кнопки входа и&nbsp;тарифов ведут на&nbsp;sabka.pro. Отдельно можно открыть <a href="glavnaya.html">рабочую главную после входа</a>.</p></header>
+<ul class="six">
+<li><a href="1-dom.html"><img src="shots/1-dom.webp" width="1440" height="900" alt=""><b>Дом</b></a></li>
+<li><a href="2-zabeg.html"><img src="shots/2-zabeg.webp" width="1440" height="900" alt=""><b>Забег</b></a></li>
+<li><a href="3-afisha.html"><img src="shots/3-afisha.webp" width="1440" height="900" alt=""><b>Афиша</b></a></li>
+<li><a href="4-karta.html"><img src="shots/4-karta.webp" width="1440" height="900" alt=""><b>Карта</b></a></li>
+<li><a href="5-delo.html"><img src="shots/5-delo.webp" width="1440" height="900" alt=""><b>Одно дело</b></a></li>
+<li><a href="6-komanda.html"><img src="shots/6-komanda.webp" width="1440" height="900" alt=""><b>Команда</b></a></li>
+</ul>
+</main>
+</body></html>
