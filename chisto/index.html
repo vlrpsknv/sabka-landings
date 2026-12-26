@@ -281,7 +281,7 @@ button{font:inherit;color:inherit}
     .calc .opt{display:none}.calc table{width:37%}.calc__big,.bars,.calc~.chip{left:42%}.calc__big{top:76px}.calc~.sb-bubble{max-width:calc(62% - 10px)}
   }
   @container (max-height:310px){
-    .card>.sb-bubble{padding:7px 12px;font-size:13px;line-height:18px}.chip{height:32px;padding:0 10px 0 7px;gap:6px;font-size:13px}.deck~.chip{display:none}.thumbs{left:14px;right:14px;gap:6px;justify-content:space-between}.story~.sb-bubble{bottom:50px;right:8px;left:8px;max-width:none}.story~.chip{left:8px;bottom:10px}
+    .card>.sb-bubble{padding:7px 12px;font-size:13px;line-height:18px}.chip{height:32px;padding:0 10px 0 7px;gap:6px;font-size:13px}.deck~.chip{left:10px;bottom:calc((var(--band) - 32px)/2)}.thumbs{left:168px;right:12px;gap:6px}.thumbs svg:is(:nth-child(2),:nth-child(4),:nth-child(6),:nth-child(7)){display:none} /* four of the eight stay beside the name of the file */.story~.sb-bubble{bottom:50px;right:8px;left:8px;max-width:none}.story~.chip{left:8px;bottom:10px}
     .deal p:nth-of-type(2n){display:none}.trio{padding-top:58px;gap:6px}.trio article{padding:12px 13px}.trio .ttl{gap:7px;margin-bottom:8px;font-size:14px}.deal{padding-top:70px}
     .calc__big{top:64px}.calc__big span{margin-top:2px}.bars{height:26cqh;bottom:54px}
   }
@@ -312,7 +312,7 @@ button{font:inherit;color:inherit}
   .calc table{width:47%;font-size:12px}.calc .opt{display:none}.calc__big,.bars,.calc~.chip{left:52%}.calc__big{top:94px}.calc~.sb-bubble{max-width:calc(100% - 24px)}
   .slide .ttl{top:92px}.s3 ol{top:calc(104px + 14cqh)}
   .calc table{top:88px;height:calc(100% - 87px)}
-  .thumbs{left:12px;right:12px;gap:5px;justify-content:space-between}.deck~.chip{display:none}
+  .deck~.chip{left:10px}.thumbs{left:184px;right:12px;gap:6px}.thumbs svg:is(:nth-child(2),:nth-child(4),:nth-child(6),:nth-child(7)){display:none} /* four of the eight stay beside the name of the file */
 }
 /* a tablet held upright: the strip takes the rest of the window, the next heading does not look in from below */
 @media(min-width:600px) and (max-width:860px){
@@ -1243,10 +1243,12 @@ button{font:inherit;color:inherit}
   /* a phone held upright: one line of the heading on the page, the other on the sky of the photo; the words of the caption lie under the clip */
   .ozh{--fs:min(11.5vw,84px);--H:max(min(100svh - var(--top) - var(--bar),var(--fs) + 164.7vw + 8px),var(--fs) + 134vw) /* on a low phone the green key still stands above the lower bar, its price is a little lower */}
   .ozh h2{top:0;left:0;right:0;text-align:center}
-  .ozh__own{left:0;right:0;bottom:0;width:auto;padding:0 var(--pad);text-align:center;transition:opacity .2s,visibility 0s .2s}
+  .ozh__own{left:0;right:0;bottom:0;width:auto;padding:0 var(--pad);text-align:center}
   .ozh__go.btn{height:52px;border-radius:16px}
   .ozh__say.sec__say{margin-top:10px;font-size:16px;line-height:1.34;text-wrap:balance}
-  .is-live .ozh__own{opacity:0;visibility:hidden}.is-live .ozh__go{translate:0 0}.is-again .ozh__own{transition-delay:.5s}
+  /* the clip covers the place of both keys: the green one stays under the finger, the key of the photo steps aside until the print is back */
+  .is-live .ozh__go{translate:0 0;box-shadow:0 12px 26px -8px #131416b3}
+  .ozh__do{transition:opacity .2s,visibility 0s .2s}.is-live .ozh__do{transform:translate(var(--kx,0),var(--ky,0));opacity:0;visibility:hidden}.is-again .ozh__do{transition-delay:.6s}
   .ozh__key.sw{--oz:1.42}
   .ozh__ask.sb-bubble{padding:9px 13px 10px;border-radius:18px;font-size:15px;line-height:20px}
   .ozh__ask br{display:block}
@@ -1257,7 +1259,7 @@ button{font:inherit;color:inherit}
 @media(max-width:860px) and (max-height:500px){.ozh__go.btn{height:46px;padding:0 18px;border-radius:15px;font-size:16px}.ozh__key.sw{--oz:1.3}.ozh__ask.sb-bubble{padding:9px 13px 10px;border-radius:18px;font-size:15px;line-height:20px}.ozh__say.sec__say{font-size:15px}}
 
 /* mozhno */
-/* the heading and twelve words stand on one line along the edge of a big picture. The word that is on turns black and steps over the edge, the thing it asks for opens from below */
+/* the heading and fourteen words stand on one line along the edge of a big picture. The word that is on turns black and steps over the edge, the thing it asks for opens from below */
 .moz{--W:min(61vw,(100svh - var(--top) - 92px)*1.5);--gap:clamp(12px,1.45vw,28px);--col:calc(100vw - var(--W) - var(--pad) - var(--gap));--fw:calc(var(--col)/7.3);position:relative;z-index:1;display:grid;grid-template-columns:var(--col) var(--W);grid-template-rows:auto 1fr;column-gap:var(--gap);text-align:right;overflow-x:clip /* the picture runs to the very edge of the window */}
 .moz.sec h2{font-size:min(7.5vw,140px,var(--col)/4.78)}
 .moz h2 span{display:block}
@@ -1334,6 +1336,9 @@ button{font:inherit;color:inherit}
 .is-done.moz-deal svg path+path{transition:stroke-dashoffset .3s .7s var(--ease)}
 
 .moz-dog>video{object-position:50% 31%}
+/* the photo the clip was made from lies on it as a small print */
+.moz-shot>video{object-position:42% 50%}
+.moz-shot>img{inset:auto max(var(--pad),3cqw) 3.4cqw auto;width:21cqw;height:auto;border:.7cqw solid #fff;border-radius:.6cqw;box-shadow:0 1.2cqw 2.6cqw #0008;transform:rotate(4deg)}
 .moz-sofa.moz__in{background:linear-gradient(90deg,#a6a096,#bab7af 3%,#e2e4e3 10%,#f4f4f9 20%,#f3f4f8 30%,#e7eae9 45%,#dedadb 60%,#d4cfce 75%,#c8c2bb 90%,#bfbcb4)}
 .moz-sofa>img{inset:auto 0 0;height:auto;-webkit-mask:linear-gradient(#0000,#000 6%);mask:linear-gradient(#0000,#000 6%)}
 .moz-sofa__new{clip-path:inset(0 100% 0 0)}
@@ -1383,6 +1388,7 @@ button{font:inherit;color:inherit}
   .moz-calc table{left:0;width:100cqw;font-size:4.9cqw}.moz-calc td{height:8.8cqw;padding:0 5cqw}.moz-calc tr>:last-child{padding-right:5cqw}.moz-calc tr:first-child{display:none}.moz-calc tr:last-child td{height:14.6cqw;font-size:9.4cqw}
   .moz-deal .moz-sheet{left:6cqw;top:13.4cqw;width:88cqw;height:80cqw;padding:6cqw;font-size:4.7cqw}.moz-deal .moz-h{font-size:8.4cqw}.moz-deal p{margin-top:3cqw}.moz-deal svg:not(.chip svg){left:5cqw;top:39.6cqw;width:41cqw;height:17.6cqw}
   .moz-dog>video{object-position:50% 34%}
+  .moz-shot>img{inset:auto 4cqw 4.6cqw auto;width:31cqw;border-width:1.1cqw;border-radius:1cqw}
   .moz-fact.moz__in{background:#0e0f11}.moz-fact .sw{left:0;top:7.4cqw;width:326px;transform:scale(var(--k,1))}.moz-fact .sw-claims{box-shadow:none}.moz-fact .sw-claims__sum{display:none}
   .moz-trio>div{inset:15cqw 4cqw 5cqw;grid-template-columns:1fr;gap:1.6cqw}.moz-trio article{flex-direction:row;align-items:center;gap:3.4cqw;padding:0 4.4cqw;border-radius:4cqw}.moz-trio .moz-h{margin:0;font-size:8.4cqw;line-height:1}.moz-trio p{font-size:0;gap:0}.moz-trio svg{width:6.4cqw;height:6.4cqw}.moz-trio p+.moz-h+p{display:none}
   .moz-pdf .moz-sheet{left:6cqw;top:8cqw;width:84cqw;height:80cqw;padding:9cqw 6cqw 0}.moz-pdf .moz-h,.moz-pdf dt:first-child,.moz-pdf dt:first-child+dd{display:none}.moz-pdf dl{margin:0;gap:2.4cqw 4cqw;font-size:5.6cqw}.moz-pdf>p{right:4cqw;bottom:3.4cqw;width:92cqw;padding:3.4cqw 4.6cqw 3.8cqw;border-radius:5cqw;font-size:4.6cqw;line-height:1.32}
@@ -1443,6 +1449,8 @@ button{font:inherit;color:inherit}
 .tar__bl--3{--d:.08s;margin-left:-.12em}.tar__bl--3 img{width:calc(var(--w)*.92)}.tar__bl--3 img:nth-child(1){order:1}.tar__bl--3 img:nth-child(2){order:3}.tar__bl--3 img:nth-child(3){order:2;z-index:1;width:var(--w);margin:0 calc(var(--w)*-.46) calc(var(--w)*.5)}
 .tar__bl--9{--d:.16s;left:auto;right:calc(var(--w)*-.14);width:auto}.tar__bl--9 img{width:calc(var(--w)*2.9)}
 .tar__ans .tar__no{color:#6b6e73} /* not a number: this model opens from Plus */
+.tar__ans--roll{margin-top:clamp(40px,4.4vw,76px)}
+.tar__ans small{font-size:.56em;letter-spacing:0;color:#6b6e73;white-space:nowrap}
 /* three more ways in, the same rows in each: the name, what it gives, the small print, the key */
 .tar__more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,4vw,76px);margin-top:clamp(60px,7vw,124px)}
 .tar__way{display:grid;grid-row:span 4;grid-template-rows:subgrid;justify-items:start}
@@ -1475,6 +1483,7 @@ button{font:inherit;color:inherit}
   .tar__ans p{max-width:none;margin-top:8px}
   .tar__bl{--w:26px;bottom:calc(100% + 8px)}.tar__bl--3{--w:23px}.tar__bl--9{right:-3px}.tar__bl--9 img{width:min(15.2vw,64px)} /* three groups in three narrow columns, none touches the next */
   .tar__ans table{margin-top:92px;font-size:clamp(16px,4.6vw,24px);letter-spacing:-.025em}
+  .tar__ans--roll table{margin-top:24px}.tar__ans small{display:block;font-size:14px;line-height:1.2} /* no balloons over this one */
   .tar__ans :is(td,thead th){width:18.5%}
   .tar__more{display:block;margin-top:60px}
   .tar__way{display:block}.tar__way+.tar__way{margin-top:44px}
@@ -2365,6 +2374,8 @@ button{font:inherit;color:inherit}
       <div class="moz__one"><div class="moz__in moz-calc"><table><tr><th>Баня 4&nbsp;×&nbsp;6, ₽</th><th><span class="chip"><svg><use href="#i-file-xlsx"/></svg>Файл Excel</span></th></tr><tr><td>Фундамент</td><td>180&nbsp;000</td></tr><tr><td>Сруб и&nbsp;крыша</td><td>640&nbsp;000</td></tr><tr><td>Печь и&nbsp;труба</td><td>210&nbsp;000</td></tr><tr><td>Отделка</td><td>95&nbsp;000</td></tr><tr><td>Запас 10&nbsp;%</td><td>112&nbsp;500</td></tr><tr><td>Итого</td><td>1&nbsp;237&nbsp;500</td></tr></table></div></div>
       <div class="moz__one"><div class="moz__in moz-deal"><div class="moz-sheet"><b class="moz-h">Договор<br>на&nbsp;съёмку свадьбы</b><p class="moz-wide">12&nbsp;июня, с&nbsp;десяти утра до&nbsp;одиннадцати вечера. Дождь съёмку не&nbsp;отменяет, зонты мои.</p><p>60&nbsp;000&nbsp;₽: половина сейчас, половина в&nbsp;день съёмки.</p><svg viewBox="0 0 172 74" fill="none" stroke="#1f8f5b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M6 50C22 22 38 4 44 8s-14 42-20 56c8-22 20-36 28-34s-6 22 2 22 12-20 20-20-6 20 2 20 10-16 16-17 2 15 9 15 9-13 15-13 0 12 8 11c14-2 26-12 46-22"/><path pathLength="1" d="M20 66c40-8 84-12 132-10"/></svg></div><span class="chip"><svg><use href="#i-file-docx"/></svg>Файл Word</span></div></div>
       <div class="moz__one"><div class="moz__in moz-dog"><video data-clip="sobaka-v" data-hold muted loop playsinline preload="none" data-poster="../media/chisto/sobaka-v.webp" width="1248" height="1664"></video></div></div>
+      <div class="moz__one"><div class="moz__in moz-shot"><video data-clip="bulki" data-hold muted loop playsinline preload="none" data-poster="../media/chisto/bulki.webp" width="1280" height="720"></video><img src="../media/chisto/bulki-foto.webp" width="480" height="270" alt="" loading="lazy" decoding="async"></div></div>
+      <div class="moz__one"><div class="moz__in moz-shot"><video data-clip="krem" data-hold muted loop playsinline preload="none" data-poster="../media/chisto/krem.webp" width="1280" height="720"></video><img src="../media/chisto/krem-foto.webp" width="480" height="270" alt="" loading="lazy" decoding="async"></div></div>
       <div class="moz__one"><div class="moz__in moz-sofa"><img src="../media/chisto/divan-do.webp" width="1080" height="670" alt="" loading="lazy" decoding="async"><img class="moz-sofa__new" src="../media/chisto/divan.webp" width="1080" height="670" alt="" loading="lazy" decoding="async"></div></div>
       <div class="moz__one"><div class="moz__in moz-fact"><div class="sw"><section class="sw-claims">
         <header class="sw-claims__head"><span>Фактчек <span class="sw-claims__dot">·</span> <span class="sw-claims__say">сверено 3&nbsp;утверждения</span></span><span class="sw-claims__sum"><span class="sw-claim sw-claim--no"><svg class="sw-i"><use href="#i-fact-no"/></svg>1&nbsp;неверно</span><span class="sw-claim"><svg class="sw-i"><use href="#i-fact-pass"/></svg>2&nbsp;верно</span></span></header>
@@ -2388,6 +2399,8 @@ button{font:inherit;color:inherit}
     <li><a class="moz__row" href="https://sabka.pro/chat" data-tool="agent"><span class="moz__w">Таблицы</span> <span class="moz__q">смета на&nbsp;баню, запас 10&nbsp;процентов</span></a></li>
     <li><a class="moz__row" href="https://sabka.pro/chat" data-tool="agent"><span class="moz__w">Договоры</span> <span class="moz__q">на&nbsp;съёмку свадьбы, предоплата половина</span></a></li>
     <li><a class="moz__row" href="https://sabka.pro/chat" data-tool="video"><span class="moz__w">Оживить фото</span> <span class="moz__q">пусть наклонит голову, как будто понял</span></a></li>
+    <li><a class="moz__row" href="https://sabka.pro/chat" data-tool="video"><span class="moz__w">Снять рекламу</span> <span class="moz__q">вот фото булочек, пусть сверху сыплется пудра</span></a></li>
+    <li><a class="moz__row" href="https://sabka.pro/chat" data-tool="video"><span class="moz__w">Показать товар</span> <span class="moz__q">вот флакон, пусть упадёт мята, надпись не&nbsp;трогай</span></a></li>
     <li><a class="moz__row" href="https://sabka.pro/chat" data-tool="image" style="--o:.47"><span class="moz__w">Поправить фото</span> <span class="moz__q">диван пусть будет зелёный, кота не&nbsp;трогай</span></a></li>
     <li><a class="moz__row" href="https://sabka.pro/chat" data-tool="chat"><span class="moz__w">Проверить факт</span> <span class="moz__q">китайскую стену правда видно с&nbsp;Луны?</span></a></li>
     <li><a class="moz__row" href="https://sabka.pro/chat" data-tool="chat" data-multi><span class="moz__w">Спросить троих</span> <span class="moz__q">как назвать прокат лодок на&nbsp;озере?</span></a></li>
@@ -2416,7 +2429,7 @@ button{font:inherit;color:inherit}
       <h3 id="tar-plus">Plus</h3>
       <p class="tar__price">1&nbsp;099&nbsp;₽<span>в&nbsp;месяц</span></p>
       <p class="tar__tag">Видео, проекты и&nbsp;память</p>
-      <ul class="tar__in"><li>62&nbsp;нейросети и&nbsp;всё, что в&nbsp;Air</li><li>Примерно 680&nbsp;ответов Claude&nbsp;Haiku&nbsp;5.5, 130&nbsp;картинок или&nbsp;15&nbsp;роликов</li><li>Видео до&nbsp;8&nbsp;секунд, 720p</li><li>Помнит вас и&nbsp;держит файлы в&nbsp;проектах</li></ul>
+      <ul class="tar__in"><li>62&nbsp;нейросети и&nbsp;всё, что в&nbsp;Air</li><li>Примерно 680&nbsp;ответов Claude&nbsp;Haiku&nbsp;5.5, 130&nbsp;картинок или&nbsp;15&nbsp;роликов по&nbsp;5&nbsp;секунд</li><li>Видео до&nbsp;8&nbsp;секунд, 720p</li><li>Помнит вас и&nbsp;держит файлы в&nbsp;проектах</li></ul>
       <p class="tar__offer">Первый месяц 899&nbsp;₽</p>
       <a class="btn btn--dark" href="https://sabka.pro/pricing?plan=sabka-plus">Взять Plus</a>
       <p class="tar__note">Если оплатить в&nbsp;первые сутки после регистрации</p>
@@ -2428,7 +2441,7 @@ button{font:inherit;color:inherit}
       <h3 id="tar-pro">Pro</h3>
       <p class="tar__price">1&nbsp;899&nbsp;₽<span>в&nbsp;месяц</span></p>
       <p class="tar__tag">Все 69&nbsp;нейросетей и&nbsp;картинки&nbsp;4K</p>
-      <ul class="tar__in"><li>Всё, что в&nbsp;Plus</li><li>Примерно 1&nbsp;300&nbsp;ответов Claude&nbsp;Haiku&nbsp;5.5, 260&nbsp;картинок или&nbsp;30&nbsp;роликов</li><li>Видео до&nbsp;30&nbsp;секунд, у&nbsp;Kling 4.5 до&nbsp;45</li><li>4K рисуют Nano&nbsp;Banana&nbsp;2 и&nbsp;2.1</li></ul>
+      <ul class="tar__in"><li>Всё, что в&nbsp;Plus</li><li>Примерно 1&nbsp;300&nbsp;ответов Claude&nbsp;Haiku&nbsp;5.5, 260&nbsp;картинок или&nbsp;30&nbsp;роликов по&nbsp;5&nbsp;секунд</li><li>Видео до&nbsp;30&nbsp;секунд, 1080p</li><li>4K рисуют Nano&nbsp;Banana&nbsp;2 и&nbsp;2.1</li></ul>
       <a class="btn btn--soft" href="https://sabka.pro/pricing?plan=sabka-pro">Взять Pro</a>
     </article>
   </div>
@@ -2437,8 +2450,12 @@ button{font:inherit;color:inherit}
     <div><h3 id="tar-ans">Сколько ответов в&nbsp;месяц</h3><p>Посчитано по&nbsp;обычным диалогам с&nbsp;историей и&nbsp;файлами. Короткий вопрос стоит примерно вдвое меньше.</p></div>
     <table aria-labelledby="tar-ans"><thead><tr><td></td><th scope="col"><span class="tar__col"><span class="tar__bl" aria-hidden="true"><img src="../media/chisto/shar-odin.webp" width="360" height="482" alt="" loading="lazy" decoding="async"></span>Air</span></th><th scope="col"><span class="tar__col"><span class="tar__bl tar__bl--3" aria-hidden="true"><img src="../media/chisto/shar-dva.webp" width="249" height="336" alt="" loading="lazy" decoding="async"><img src="../media/chisto/shar-tri.webp" width="245" height="335" alt="" loading="lazy" decoding="async"><img src="../media/chisto/shar-odin.webp" width="360" height="482" alt="" loading="lazy" decoding="async"></span>Plus</span></th><th scope="col"><span class="tar__col"><span class="tar__bl tar__bl--9" aria-hidden="true"><img src="../media/chisto/shary-mnogo-s.webp" width="680" height="482" alt="" loading="lazy" decoding="async"></span>Pro</span></th></tr></thead><tbody><tr><th scope="row">Claude&nbsp;Haiku&nbsp;5.5</th><td>250</td><td>680</td><td>1&nbsp;300</td></tr><tr><th scope="row">Gemini&nbsp;3.8&nbsp;Flash</th><td>65</td><td>170</td><td>340</td></tr><tr><th scope="row">GPT&nbsp;6.1&nbsp;Sol</th><td>23</td><td>61</td><td>120</td></tr><tr><th scope="row">Claude&nbsp;Sonnet&nbsp;5.5</th><td>8</td><td>23</td><td>47</td></tr><tr><th scope="row">Claude&nbsp;Opus&nbsp;5.5</th><td class="tar__no">нет</td><td>16</td><td>32</td></tr></tbody></table>
   </div>
+  <div class="tar__ans tar__ans--roll">
+    <div><h3 id="tar-roll">Сколько роликов в&nbsp;месяц</h3><p>По&nbsp;5&nbsp;секунд в&nbsp;720p. Длиннее или&nbsp;чётче стоит дороже, цена видна до&nbsp;запуска.</p></div>
+    <table aria-labelledby="tar-roll"><thead><tr><td></td><th scope="col">Air</th><th scope="col">Plus</th><th scope="col">Pro</th></tr></thead><tbody><tr><th scope="row">Veo&nbsp;3.1&nbsp;Lite <small>по&nbsp;6&nbsp;с</small></th><td class="tar__no">нет</td><td>20</td><td>41</td></tr><tr><th scope="row">Kling&nbsp;4.0&nbsp;Flash</th><td class="tar__no">нет</td><td>13</td><td>26</td></tr><tr><th scope="row">Grok&nbsp;Imagine&nbsp;Video&nbsp;1.5</th><td class="tar__no">нет</td><td>8</td><td>17</td></tr><tr><th scope="row">Seedance&nbsp;2.5</th><td class="tar__no">нет</td><td>5</td><td>10</td></tr></tbody></table>
+  </div>
   <div class="tar__more">
-    <div class="tar__way"><h3>Бесплатно</h3><b>3&nbsp;запроса в&nbsp;день, до&nbsp;10 с&nbsp;подпиской на&nbsp;наш Telegram&#8209;канал</b><p>11&nbsp;нейросетей для&nbsp;текста, карта не&nbsp;нужна</p><a class="btn btn--soft" href="https://sabka.pro/chat?auth=register">Начать бесплатно</a></div>
+    <div class="tar__way"><h3>Бесплатно</h3><b>3&nbsp;запроса в&nbsp;день, до&nbsp;10 с&nbsp;подпиской на&nbsp;наш Telegram&#8209;канал</b><p>11&nbsp;нейросетей для&nbsp;текста, карта не&nbsp;нужна. Презентацию или&nbsp;документ Word соберёт GPT&nbsp;6&nbsp;Luna</p><a class="btn btn--soft" href="https://sabka.pro/chat?auth=register">Начать бесплатно</a></div>
     <div class="tar__way"><h3>Без&nbsp;подписки</h3><b>Положите на&nbsp;баланс от&nbsp;100&nbsp;₽, и&nbsp;откроются 39&nbsp;нейросетей Air</b><p>Деньги не&nbsp;сгорают</p><a class="btn btn--soft" href="https://sabka.pro/pricing#topup">Пополнить баланс</a></div>
     <div class="tar__way"><h3>Ultra</h3><b>От&nbsp;4&nbsp;490&nbsp;₽ в&nbsp;месяц, примерно 660&nbsp;картинок или&nbsp;76&nbsp;роликов</b><p>Нейросети те&nbsp;же, что в&nbsp;Pro</p><a class="btn btn--soft" href="https://sabka.pro/pricing">Выбрать Ultra</a></div>
   </div>
@@ -2459,7 +2476,7 @@ button{font:inherit;color:inherit}
 </section>
 <section class="sec fj" id="fajly" aria-labelledby="fj-h">
   <h2 id="fj-h">Правит ваши Word и&nbsp;Excel</h2>
-  <p class="sec__say">Пришлите файл и&nbsp;скажите, что&nbsp;поменять. Изменится только это, остальной текст останется как&nbsp;был. Файлы правит агент, он&nbsp;есть с&nbsp;тарифа Air.</p>
+  <p class="sec__say">Пришлите файл, можно до&nbsp;10 сразу, и&nbsp;скажите, что&nbsp;поменять. Изменится только это, остальной текст останется как&nbsp;был. Файлы правит агент, он&nbsp;есть с&nbsp;тарифа Air.</p>
   <div class="fj-doc">
     <div class="fj-top"><div class="sb"><div class="sb-file"><svg aria-hidden="true"><use href="#i-file-docx"/></svg><span>dogovor.docx<small>Документ</small></span></div></div>
       <div class="fj-ver" role="group" aria-label="Версия договора"><button type="button" aria-pressed="false">Было</button><button type="button" aria-pressed="true">Стало</button></div>
@@ -2676,8 +2693,10 @@ button{font:inherit;color:inherit}
     <details class="vo-q is-on" open><summary><h3>Нужны VPN или&nbsp;зарубежная карта?</h3></summary><div class="vo-a"><div><p><mark>Нет.</mark> Сайт и&nbsp;оплата работают в&nbsp;России без&nbsp;VPN. Платите картой российского банка, в&nbsp;рублях, на&nbsp;странице Т&#8209;Банка. Карты банков других стран могут не&nbsp;пройти.</p></div></div></details>
     <details class="vo-q"><summary><h3>Какие нейросети входят?</h3></summary><div class="vo-a"><div><p>Для&nbsp;текста GPT, Claude, Gemini, Grok, DeepSeek и&nbsp;Perplexity, для&nbsp;картинок Nano Banana, GPT&nbsp;Image, Seedream и&nbsp;FLUX, для&nbsp;видео Seedance, Kling, Veo и&nbsp;PixVerse. <mark>Всего&nbsp;69.</mark></p><p>Бесплатно открыты 11&nbsp;текстовых. В&nbsp;Air&nbsp;39, добавляются картинки. В&nbsp;Plus&nbsp;62, добавляется видео. В&nbsp;Pro все&nbsp;69. <a href="#modeli">Посмотреть список</a></p></div></div></details>
     <details class="vo-q"><summary><h3>Это настоящий Claude?</h3></summary><div class="vo-a"><div><p><mark>Да.</mark> Под&nbsp;каждым ответом подписано, какая модель его&nbsp;написала.</p></div></div></details>
-    <details class="vo-q"><summary><h3>На&nbsp;сколько хватит тарифа?</h3></summary><div class="vo-a"><div><p>На&nbsp;месяц это примерно:</p><dl class="vo-how"><dt>Air</dt><dd>250&nbsp;ответов Claude Haiku&nbsp;5.5 или&nbsp;50&nbsp;картинок</dd><dt>Plus</dt><dd>680&nbsp;ответов Claude Haiku&nbsp;5.5, 130&nbsp;картинок или&nbsp;15&nbsp;роликов</dd><dt>Pro</dt><dd>1&nbsp;300&nbsp;ответов Claude Haiku&nbsp;5.5, 260&nbsp;картинок или&nbsp;30&nbsp;роликов</dd></dl><p>Чат, картинки, видео и&nbsp;агент тратят один баланс. Чем сильнее нейросеть, тем быстрее уходит лимит. <mark>Цену картинки и&nbsp;ролика видно до&nbsp;отправки.</mark> Если не&nbsp;хватит, докупить&nbsp;можно&nbsp;от&nbsp;100&nbsp;₽.</p></div></div></details>
-    <details class="vo-q"><summary><h3>Что можно без&nbsp;подписки?</h3></summary><div class="vo-a"><div><p>Бесплатно <mark>3&nbsp;запроса в&nbsp;день, до&nbsp;10 с&nbsp;подпиской на&nbsp;наш Telegram&#8209;канал.</mark> Открыты 11&nbsp;нейросетей для&nbsp;текста, карта не&nbsp;нужна.</p><p>Или&nbsp;положите на&nbsp;баланс от&nbsp;100&nbsp;₽, и&nbsp;откроются 39&nbsp;нейросетей Air: тексты и&nbsp;картинки. Деньги не&nbsp;сгорают. Видео начинается с&nbsp;Plus.</p></div></div></details>
+    <details class="vo-q"><summary><h3>Какие файлы можно загрузить и&nbsp;забрать?</h3></summary><div class="vo-a"><div><p>Загрузить можно Excel, Word, PDF, фото и&nbsp;аудио, <mark>до&nbsp;10&nbsp;файлов сразу.</mark></p><p>Презентацию для&nbsp;PowerPoint или&nbsp;документ Word бесплатно соберёт GPT&nbsp;6&nbsp;Luna. Таблицу с&nbsp;формулами, сайт и&nbsp;правки в&nbsp;вашем файле сделает агент, он&nbsp;есть с&nbsp;тарифа Air.</p></div></div></details>
+    <details class="vo-q"><summary><h3>Нейросеть не&nbsp;выдумает факты?</h3></summary><div class="vo-a"><div><p><mark>Может ошибиться, как и&nbsp;любая.</mark> Если она искала в&nbsp;интернете, под&nbsp;ответом стоят ссылки на&nbsp;источники. Кнопка «Фактчек» сверяет главные утверждения с&nbsp;сайтами и&nbsp;показывает цитаты.</p><p>Важные даты и&nbsp;цифры откройте по&nbsp;ссылке и&nbsp;проверьте сами.</p></div></div></details>
+    <details class="vo-q"><summary><h3>На&nbsp;сколько хватит тарифа?</h3></summary><div class="vo-a"><div><p>На&nbsp;месяц это примерно:</p><dl class="vo-how"><dt>Air</dt><dd>250&nbsp;ответов Claude Haiku&nbsp;5.5 или&nbsp;50&nbsp;картинок</dd><dt>Plus</dt><dd>680&nbsp;ответов Claude Haiku&nbsp;5.5, 130&nbsp;картинок или&nbsp;15&nbsp;роликов по&nbsp;5&nbsp;секунд</dd><dt>Pro</dt><dd>1&nbsp;300&nbsp;ответов Claude Haiku&nbsp;5.5, 260&nbsp;картинок или&nbsp;30&nbsp;роликов по&nbsp;5&nbsp;секунд</dd></dl><p>Чат, картинки, видео и&nbsp;агент тратят один баланс. Чем сильнее нейросеть, тем быстрее уходит лимит. <mark>Цену картинки и&nbsp;ролика видно до&nbsp;отправки.</mark> Если не&nbsp;хватит, докупить&nbsp;можно&nbsp;от&nbsp;100&nbsp;₽.</p></div></div></details>
+    <details class="vo-q"><summary><h3>Что можно без&nbsp;подписки?</h3></summary><div class="vo-a"><div><p>Бесплатно <mark>3&nbsp;запроса в&nbsp;день, до&nbsp;10 с&nbsp;подпиской на&nbsp;наш Telegram&#8209;канал.</mark> Открыты 11&nbsp;нейросетей для&nbsp;текста, карта не&nbsp;нужна. Презентацию или&nbsp;документ Word соберёт GPT&nbsp;6&nbsp;Luna.</p><p>Или&nbsp;положите на&nbsp;баланс от&nbsp;100&nbsp;₽, и&nbsp;откроются 39&nbsp;нейросетей Air: тексты и&nbsp;картинки. Деньги не&nbsp;сгорают. Видео начинается с&nbsp;Plus.</p></div></div></details>
     <details class="vo-q"><summary><h3>Чем отличается от&nbsp;подписки на&nbsp;ChatGPT?</h3></summary><div class="vo-a"><div><p>ChatGPT Plus стоит 1&nbsp;655&nbsp;₽ в&nbsp;месяц (20&nbsp;долларов по&nbsp;курсу ЦБ на&nbsp;23&nbsp;декабря 2026&nbsp;года), и&nbsp;внутри модели одной компании.</p><p>Сабка Plus стоит <mark>1&nbsp;099&nbsp;₽ в&nbsp;месяц, в&nbsp;ней и&nbsp;GPT, и&nbsp;Claude, и&nbsp;Gemini,</mark> картинки и&nbsp;видео тоже. Набор моделей и&nbsp;лимиты у&nbsp;сервисов&nbsp;разные.</p></div></div></details>
     <details class="vo-q"><summary><h3>А&nbsp;если съёмка сорвётся?</h3></summary><div class="vo-a"><div><p>Если съёмка сорвалась из&#8209;за&nbsp;сбоя, <mark>деньги не&nbsp;спишутся.</mark> Первые пять секунд после запуска её&nbsp;можно отменить, а&nbsp;цена видна до&nbsp;старта.</p></div></div></details>
     <details class="vo-q"><summary><h3>Как отключить продление?</h3></summary><div class="vo-a"><div><p>В&nbsp;профиле, там&nbsp;же видна дата следующего платежа. <mark>Доступ останется до&nbsp;конца оплаченного срока.</mark> <a href="https://sabka.pro/cancel-subscription">Подробно, по&nbsp;шагам</a></p></div></div></details>
@@ -3126,7 +3145,7 @@ vec3 L=vec3(.299,.587,.114);float al=mix(FILL,DOT,k)*smoothstep(0.,.33,abs(dot(b
   const slides = [...cards[3].querySelectorAll('.slide')], thumbs = [...cards[3].querySelectorAll('.thumbs svg')];
   const turn = (k) => { slides.forEach((e, i) => { e.style.zIndex = i === k ? 2 : 1; e.style.visibility = i === k || i === turn.was ? 'visible' : 'hidden'; }); thumbs.forEach((t, i) => t.classList.toggle('on', i === [0, 2, 4][k])); turn.was = k; };
   turn.was = 0; turn(0);
-  async function deck(c, s) { turn(0); each(c, '.thumbs svg', (e, i) => A(e, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 150 + i * 90 })); A(slides[0], [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 800 });
+  async function deck(c, s, ready) { turn(0); if (!ready) { each(c, '.thumbs svg', (e, i) => A(e, [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 150 + i * 90 })); A(slides[0], [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 800 }); }
     try { await wait(2100, s); turn(1); A(slides[1], [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)' }], { duration: 600 }); each(slides[1], 'li', (e, i) => A(e, [{ opacity: 0, transform: 'scaleX(.6)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 260 + i * 80 })); await wait(1700, s); turn(2); A(slides[2], [{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)' }], { duration: 600 }); each(slides[2], 'li', (e, i) => A(e, [{ transform: 'scaleX(0)' }, { transform: 'none' }], { duration: 560, delay: 260 + i * 120 })); } catch { turn(0); } }
 
   const HOLD = [500, 3600, 3400, 5200, 3400, 3400, 4400];
@@ -3165,7 +3184,8 @@ vec3 L=vec3(.299,.587,.114);float al=mix(FILL,DOT,k)*smoothstep(0.,.33,abs(dot(b
   /* the visitor's hand: drag, names, pause; typing in the field stops the show */
   /* a card moved by hand comes as it is: its answer is already seen, there is nothing to ask */
   const still = (i, ...how) => { hush(); own = false; if (i !== now || how.length) to(i, ...how); mark(i); dress(i); face('rest'); };
-  const go = (i) => { if (calm.matches || his()) still(i); else show(i, { pick: true, here: i === 0 && now === 0 && !gone() }); };
+  /* the photo is played through with its film. Any other name brings its card with the answer already on it: he came to see the result, not to wait for it; the slides then turn by themselves */
+  const go = (i) => { if (calm.matches || his()) return still(i); if (!i) return show(0, { pick: true, here: now === 0 && !gone() }); still(i, 0, 650); if (i === 3) deck(cards[3], (ac = new AbortController()).signal, true); };
   names.forEach((b, i) => { b.onclick = () => go(i); });
   kinds.addEventListener('pointerdown', () => { felt = Date.now(); }); kinds.addEventListener('focusin', (e) => { if (phone.matches && e.target.matches(':focus-visible')) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   const halt = () => { hush(); own = false; mark(now); face('halt'); };
@@ -3339,7 +3359,7 @@ const fit = () => { stuck = parseFloat(getComputedStyle(show).top); const w = sh
 new ResizeObserver(fit).observe(show); document.fonts.ready.then(fit);
 const near = new IntersectionObserver((l) => { if (l.at(-1).isIntersecting) { near.disconnect(); (up.matches ? [now, 0, 1, 2] : [now, 2, 3, 4]).forEach((i) => ready(items[i])); } }, { rootMargin: '50% 0px' }); near.observe(root);
 /* ?t=fact: the advert about the fact check leads straight here. Its row is on and waits until the visitor takes over */
-const LINK = { fact: 9 }[new URLSearchParams(location.search).get('t')];
+const LINK = { fact: 11 }[new URLSearchParams(location.search).get('t')];
 if (LINK) {
   items[now].el.classList.remove('is-in'); now = goal = LINK; light(now); items[now].el.classList.add('is-in'); show.dataset.fee = 'chat'; word(asks[0], items[now].ask);
   let mine = true; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((n) => addEventListener(n, () => { mine = false; }, { once: true, passive: true }));

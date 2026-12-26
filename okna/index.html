@@ -178,6 +178,7 @@ main>section,footer{overflow-x:clip /* the whale and carried pictures may cross 
 .win .tip{position:relative;display:flex;align-items:center;gap:8px;height:36px;margin-left:auto;padding:0 10px 0 14px;border-radius:12px;background:#2b2c2f;font:500 15px/1 Inrond,sans-serif;white-space:nowrap;touch-action:none;transition:background-color .16s,transform .16s var(--ease)}
 .win .tip::after{content:"";position:absolute;inset:-4px 0 /* a finger needs 44 px */}
 .win .tip svg{width:20px;height:20px}
+.win .tip--own{padding:0 14px;color:inherit;text-decoration:none;touch-action:auto}
 .win .tip:active,.win .tip.is-press{background:#404247;transform:scale(.97)}
 .win .tip:focus-visible{outline-color:#f2f2f2;outline-offset:2px}
 @media(hover:hover) and (pointer:fine){.win .tip:hover{background:#353638}}
@@ -267,6 +268,8 @@ video.reel{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 
   .pic{overflow:clip /* a folded window: the picture keeps its size and hides behind the edge */}.pic>img{inset:0 0 auto;height:var(--open)}
   video.reel{height:var(--open);clip-path:inset(0 round 14px)}.film{container-type:inline-size}
   .reel--kit{--h:var(--open);--over:40px;--cx:58%}.film.is-taken .reel{opacity:0}.stage[data-open=pic] .can{opacity:0;transition:opacity .12s}.stage[data-open=pic] video.reel{visibility:hidden;transition:visibility 0s .5s}
+  /* the key «Оживить» belongs to the picture under it: while the window is folded or the picture is being drawn, there is nothing to press */
+  @media(prefers-reduced-motion:no-preference){#tip{transition:opacity .2s,visibility 0s,background-color .16s,transform .16s var(--ease)}.stage:not([data-open=pic]) #tip,.pic.is-wait #tip,.win--pic:has(.pic.is-wait) #tip{opacity:0;visibility:hidden}}
   .hand{width:28px;height:28px;border-radius:50%;background:#ffffffd9;box-shadow:0 0 0 1.5px #0f151259,0 4px 12px #0006;filter:none}.hand svg{display:none}
 }
 /* sections: a field of plain colour, dark windows of the product, one brand «Кит» on all of them */
@@ -1349,126 +1352,6 @@ video.reel{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 
   @container (max-width:554px) and (orientation:portrait){.sajt__tag,.sajt__nav{display:none}}}
 @media(prefers-reduced-motion:reduce) and (min-width:480px){.sajt__film{--k:.55}}@media(prefers-reduced-motion:reduce) and (min-width:600px){.sajt__film{--k:.7}} /* it covers neither the headline nor the request */
 
-/* tarify */
-/* three cans of one scale stand on a dark glossy shelf: the headline is in the free corner over the small one, the prices are on the edge of the shelf. Below, under the first two cans, one table for all three, under the big can what is free, a top-up and Ultra */
-.tar{--h:clamp(272px,min(34vw,100svh - max(346px,13.4vw + 180px)),660px) /* what stands above and under the cans grows with the width */;--gap:clamp(20px,2.4vw,44px);--top:calc(clamp(44px,3.6vw,72px) + 60px) /* 60 px of the windows above hang here, and the line under them */;padding-top:var(--top);padding-bottom:clamp(56px,5.4vw,100px);scroll-margin-top:calc(24px - var(--top)) /* a link lands on the headline, the buttons are on the same screen */;overflow-x:clip /* the shelf is wider than the column */}
-.tar__grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
-.tar__grid::before{content:"";grid-area:2/1/3/4;margin:0 calc(-1*var(--pad));background:linear-gradient(#3b3e46,#17181b 40px)}
-.tar h2{grid-area:1/1/2/3;align-self:start;margin:-.09em 0 0 -.03em;font-size:calc(var(--h)*.283);line-height:.86;white-space:nowrap}
-.tar__plan{display:contents}
-.tar__spot{grid-area:1/var(--c);align-self:end;position:relative;display:flex;align-items:flex-end;gap:clamp(12px,1.25vw,22px)}
-.tar__can{position:relative;z-index:2;flex:none;display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tar__can img{display:block;height:calc(var(--h)*var(--k));width:auto;max-width:none;transform-origin:50% 100%}
-.tar__can:focus-visible{outline-offset:4px;border-radius:20px}.tar a,.tar button{scroll-margin:12px 0 16px /* a ring reached by a key is seen whole */}
-.tar__shade{position:absolute;z-index:-1;left:-9%;right:-9%;bottom:-11px;height:24px;border-radius:50%;background:radial-gradient(closest-side,#1c1500f2 40%,#3d2e0099 68%,#5a430000)}
-/* the foot of the can in the gloss of the shelf */
-.tar__mirror{position:absolute;z-index:-1;left:0;right:0;top:100%;height:calc(var(--h)*.062);overflow:clip /* only the foot is seen */;opacity:.5;-webkit-mask-image:linear-gradient(#000,#0000);mask-image:linear-gradient(#000,#0000)}
-.tar__mirror span{display:block;transform:scaleY(-1)}
-.tar__n{padding-bottom:clamp(10px,1.1vw,18px);font:500 clamp(15px,1.35vw,20px)/1.2 Inrond,sans-serif}
-.tar__n b{display:block;font:900 clamp(58px,min(9.2vw,var(--h)*.27),176px)/.78 Okna,sans-serif;letter-spacing:-.05em;margin:0 0 .1em -.03em}
-
-/* the edge of the shelf */
-.tar__price{grid-area:2/var(--c);position:relative;display:flex;align-items:center;gap:.16em;margin:0;padding:clamp(26px,2.5vw,46px) 0 clamp(18px,1.7vw,32px);color:#fff;font:900 clamp(46px,6.6vw,128px)/.8 Okna,sans-serif;letter-spacing:-.055em;word-spacing:-.14em;white-space:nowrap}
-.tar__price b{font-weight:900;order:-1}
-.tar__price span{font:500 clamp(14px,1.3vw,21px)/1.2 Inrond,sans-serif;letter-spacing:0;word-spacing:0;color:#d5d6d9}
-.tar__price strong{display:block;font-weight:600;color:var(--lemon)}
-
-.tar__yield{grid-area:3/var(--c);padding-top:clamp(14px,1.5vw,28px);font-size:clamp(15px,1.42vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.018em}
-.tar .tar__get{grid-area:4/var(--c);height:56px;margin-top:clamp(12px,1.1vw,18px);font-size:18px}.tar__get span{display:none}
-.tar__renew{grid-area:5/1/6/4;margin-top:14px;font-size:clamp(15px,1.12vw,18px);line-height:1.4;text-wrap:pretty}
-
-.tar__low{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:calc(var(--gap)*1.5);margin-top:clamp(30px,2.9vw,54px)}
-.tar__tab{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(15px,1.18vw,19px);line-height:1.22}
-.tar__tab tbody tr{border-top:2px solid var(--ink)}
-.tar__tab tr>*{padding:.56em .9em .56em 0;text-align:left;vertical-align:baseline;font-weight:600;text-wrap:balance}
-.tar__tab tr>:first-child{width:27.5%;font-weight:500}
-.tar__tab thead tr>*{padding-top:0;font:900 clamp(24px,2vw,34px)/1 Okna,sans-serif;letter-spacing:-.045em}
-.tar__tab .is-no{font-weight:500;color:#0f151299}
-/* how many answers: tighter rows, the numbers are of one width */
-.tar__tab tbody .tar__talk{border-top:1px solid #0f151233}.tar__tab .tar__talk>*{padding:.32em 0;font-variant-numeric:tabular-nums}.tar__tab tbody .tar__talk--head{border-top:2px solid var(--ink)}.tar__tab .tar__talk--head>*{padding-top:.62em}.tar__tab .tar__talk--head>:first-child{font-weight:600}.tar__tab .tar__talk--head td{visibility:hidden}
-.tar__only{display:none}
-.tar__all{margin-top:.9em;font-size:clamp(14.5px,1.05vw,17px);line-height:1.4;text-wrap:pretty}
-
-/* two price tags of the shop: the first month beside the middle can, three foreign subscriptions beside the big one */
-.tar__tag{position:absolute;z-index:3;left:calc(var(--h)*var(--k)*var(--r) + 14px);top:2%;width:clamp(150px,min(13.4vw,var(--h)*.42),230px);padding:clamp(10px,1vw,18px);background:var(--pink);transform:rotate(-5deg);font:500 clamp(13px,1vw,17px)/1.25 Inrond,sans-serif;box-shadow:0 14px 24px -14px #0f151266}
-.tar__tag b,.tar__vs b{display:block;margin:.1em 0 .14em;font:900 clamp(34px,min(3.4vw,var(--h)*.105),60px)/.86 Okna,sans-serif;letter-spacing:-.05em;word-spacing:-.14em}
-.tar__vs{position:absolute;z-index:1;right:var(--pad);top:calc(var(--top) + clamp(14px,1.5vw,28px));width:calc((100vw - 2*var(--pad) - 2*var(--gap))/3 - var(--h)*.4344 - clamp(8px,.9vw,16px));padding:clamp(10px,.95vw,17px);background:var(--sky);transform:rotate(3deg);font:500 clamp(12.5px,.98vw,17px)/1.25 Inrond,sans-serif;box-shadow:0 14px 24px -14px #0f151266}
-
-.tar__us{display:block;margin-top:.42em;font-size:1.2em;font-weight:600;line-height:1.2}
-
-/* free, a top-up, Ultra */
-.tar__more{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.tar__more h3{display:flex;align-items:baseline;gap:.26em;font:900 clamp(30px,3.2vw,60px)/.9 Okna,sans-serif;letter-spacing:-.05em;white-space:nowrap}
-.tar__more small{font:600 clamp(15px,1.42vw,24px)/1 Inrond,sans-serif;letter-spacing:-.018em}
-.tar__more p{margin-top:.55em;font-size:clamp(15px,1.15vw,19px);line-height:1.38;text-wrap:pretty}
-.tar__more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:clamp(16px,1.18vw,19px);text-underline-offset:5px;text-decoration-thickness:2px;transition:opacity .12s}.tar__more a:active{opacity:.6}
-.tar__foot{margin-top:clamp(22px,2vw,36px);font-size:clamp(13px,.93vw,15px);line-height:1.4;text-wrap:pretty}
-@media(hover:hover) and (pointer:fine){.tar__more a:hover{text-decoration-thickness:4px}}
-
-/* a low window: the first-month tag is wide and short, so the number under it stays clear */
-@media(min-width:1001px) and (max-height:740px),(min-width:1500px) and (max-height:860px){.tar{scroll-margin-top:calc(14px - var(--top))}.tar__tag{top:-13%;width:204px;padding:9px 12px 10px}}
-/* side by side one button is solid, the one of the middle can */
-@media(min-width:861px){.tar__deal{display:none}}
-@media(min-width:700px){.tar__plan:not([data-plan=plus]) .tar__get{background:none;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}}
-@media(min-width:700px) and (hover:hover) and (pointer:fine){.tar__plan:not([data-plan=plus]) .tar__get:hover{background:#0f151214}}
-
-/* one column of text: the table takes the whole width, the comparison is a band under it */
-@media(max-width:1000px){
-  .tar__low{display:block}
-  .tar__vs{position:static;width:auto;margin:26px 0 0;padding:16px 16px 17px;transform:none;font-size:17px;line-height:1.3;box-shadow:none}.tar__vs b{display:inline-block;margin:.16em .1em .1em 0;font-size:min(12.4vw,64px)}.tar__us{margin:.1em 0 0;font-size:1.18em}
-}
-/* a tablet: the cans are taller, the free plan, the top-up and Ultra stand in the columns of the cans */
-@media(min-width:700px) and (max-width:1000px){
-  .tar{--h:clamp(272px,min(39vw,100svh - 346px),400px);--top:calc(60px + 44px);padding-bottom:60px}
-  .tar h2{font-size:calc(var(--h)*.25)}
-  .tar__n{width:min-content}.tar__tag{width:142px}
-  .tar__yield{text-wrap:balance}
-  .tar__vs{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.4em;font-size:16px}.tar__vs b{font-size:6.4vw}.tar__us{flex:0 0 100%}
-  .tar__more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap);margin-top:34px}.tar__more h3{flex-wrap:wrap;row-gap:.24em;font-size:clamp(30px,4.6vw,44px)}.tar__more small{flex:0 0 100%}
-}
-/* the first month: a tag beside the middle can, and where there is no room for it a band under the buttons */
-@media(max-width:860px){.tar{scroll-margin-top:calc(18px - 56px - var(--top)) /* no header there, and the frame leaves 56 px for it */}.tar__tag{display:none}.tar__deal{grid-row:6;grid-column:1/-1;margin-top:16px;padding:12px 14px;background:var(--pink);font-size:16px;line-height:1.3;text-wrap:balance}}
-
-/* phone: the cans fill the width side by side, a can is a tab, the chosen price fills up from the label below */
-@media(max-width:699px){
-  .tar{--h:min((100vw - 2*var(--pad) - 16px)/1.1054,max(250px,100svh - 408px),470px) /* on a low phone the cans are shorter, so the button is seen at once */;--top:calc(48px + 56px);padding-bottom:52px}
-  .tar__grid{grid-template-columns:.3517fr .3193fr .4344fr;column-gap:8px}
-  .tar h2{font-size:calc(var(--h)*.174)}
-  .tar__n{display:none}
-  .tar__spot{justify-content:center}
-  .tar__can::after{content:"";position:absolute;inset:0 0 -80px}
-  .tar__price{flex-direction:column;justify-content:center;gap:5px;height:80px;padding:14px 0 0;margin:0 -4px;font-size:clamp(25px,7.6vw,46px);transition:color .25s}
-  .tar__price::before{content:"";position:absolute;inset:-1px 0;background:var(--lemon);transform:scaleY(0);transform-origin:50% 100%;transition:transform .4s var(--ease)}
-  .tar__plan:first-of-type .tar__price::before{left:calc(4px - var(--pad))}.tar__plan:last-of-type .tar__price::before{right:calc(4px - var(--pad))}
-  .tar__price b,.tar__price span{position:relative;z-index:1}
-  .tar__price span{font-size:14px;line-height:1;transition:color .25s}.tar__price strong{display:none}
-  .tar__plan.is-on .tar__price,.tar__plan.is-on .tar__price span{color:var(--ink)}.tar__plan.is-on .tar__price::before{transform:none}
-  .tar__yield,.tar .tar__get{grid-column:1/-1;display:none}
-  .is-on>.tar__yield{display:block;animation:tar-pour .42s var(--ease)}.tar .is-on>.tar__get{display:flex}
-  .tar__yield{min-height:calc(2.36em + 14px) /* the button keeps its place under all three cans */;padding-top:14px;font-size:clamp(20px,5.7vw,30px);line-height:1.18;text-wrap:balance}
-  .tar .tar__get{width:100%;margin-top:14px;padding:0 12px}.tar__get span{display:inline;white-space:pre}
-  .tar__renew{margin-top:12px;font-size:14.5px}
-  .tar__low{margin-top:22px}
-  .tar__tab,.tar__tab tbody{display:block;font-size:16px}.tar__tab thead{position:absolute;width:1px;height:1px;overflow:clip /* read aloud only */;white-space:nowrap}
-  .tar__tab tbody tr{display:flex;justify-content:space-between;gap:14px}.tar__tab tbody tr:first-child{border:0}.tar__tab tbody tr:first-child>*{padding-top:0}
-  .tar__tab tr>*{flex:auto;padding:.5em 0}.tar__tab tr>:first-child{flex:none;width:auto}
-  .tar__tab td{display:none;text-align:right}
-  [data-on=air] td[data-p=air],[data-on=plus] td[data-p=plus],[data-on=pro] td[data-p=pro]{display:block}
-  /* the lines go through the gap */
-  .tar__tab tbody tr{gap:0}.tar__tab tr>:first-child{padding-right:14px}
-  /* the numbers are short, so all three plans stay in sight, the chosen one is lit */
-  .tar__tab tbody .tar__talk{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 64px}
-  .tar__tab .tar__talk>*{display:block;padding:.4em 0}.tar__tab .tar__talk td{padding-right:8px;font-weight:500;transition:background-color .25s}.tar__tab .tar__talk--head td{visibility:visible}
-  [data-on=air] .tar__talk [data-p=air],[data-on=plus] .tar__talk [data-p=plus],[data-on=pro] .tar__talk [data-p=pro]{background:#fff9;font-weight:700}
-  .tar__all{margin-top:12px;font-size:14.5px}
-  .tar__more{display:block;margin-top:30px}.tar__more>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}.tar__more>div+div{margin-top:18px}
-  .tar__more h3{font-size:min(9.4vw,48px)}.tar__more small{font-size:17px}.tar__more p{order:2;flex:0 0 100%;margin-top:-3px;font-size:16px;line-height:1.4}.tar__more h3:nth-last-child(2){padding-bottom:9px}
-  .tar__more a{font-size:17px}.tar__more a span{display:none}
-}
-@keyframes tar-pour{from{clip-path:inset(0 -20px 100%)}to{clip-path:inset(0 -20px -10px)}}
-/* no motion: the frame shortens the transitions of everything to .01 ms, and `all` is the default property, so a new width would pass through a frame of mixed old and new sizes */
-@media(prefers-reduced-motion:reduce){.tar,.tar *,.tar *::before,.tar *::after{transition-property:none!important}}
-
 /* doska */
 /* «И всё остальное»: seven posters on graphite, each one is a link that carries a ready request into the chat.
    1em of a poster is 10 px of the 1440 layout (--u), so a poster grows as a whole; a phone has its own measures at the end of the file */
@@ -1610,6 +1493,126 @@ video.reel{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 
   .dos-fact{left:.9em;top:5.6em;width:15.3em}.dos-fact .sw-claims{padding:.7em;border-radius:1.5em}.dos-fact .sw-claims__head{padding:.5em .6em 0}.dos-fact .sw-claims__head>span,.dos-fact .sw-claim__text{font-size:1.45em}.dos-fact .sw-claim__text{line-height:1.42;letter-spacing:0}.dos-fact .sw-claim__key{padding:.4em .6em .7em}.dos-fact .sw-claim__word{display:none}
   .dos-astro{left:-.5em;top:13.3em;width:18.8em;height:10.25em}.dos-astro svg{width:1.87em;height:1.87em}
 }
+
+/* tarify */
+/* three cans of one scale stand on a dark glossy shelf: the headline is in the free corner over the small one, the prices are on the edge of the shelf. Below, under the first two cans, one table for all three, under the big can what is free, a top-up and Ultra */
+.tar{--h:clamp(272px,min(34vw,100svh - max(346px,13.4vw + 180px)),660px) /* what stands above and under the cans grows with the width */;--gap:clamp(20px,2.4vw,44px);--top:calc(clamp(44px,3.6vw,72px) + 60px) /* 60 px of the windows above hang here, and the line under them */;padding-top:var(--top);padding-bottom:clamp(56px,5.4vw,100px);scroll-margin-top:calc(24px - var(--top)) /* a link lands on the headline, the buttons are on the same screen */;overflow-x:clip /* the shelf is wider than the column */}
+.tar__grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap)}
+.tar__grid::before{content:"";grid-area:2/1/3/4;margin:0 calc(-1*var(--pad));background:linear-gradient(#3b3e46,#17181b 40px)}
+.tar h2{grid-area:1/1/2/3;align-self:start;margin:-.09em 0 0 -.03em;font-size:calc(var(--h)*.283);line-height:.86;white-space:nowrap}
+.tar__plan{display:contents}
+.tar__spot{grid-area:1/var(--c);align-self:end;position:relative;display:flex;align-items:flex-end;gap:clamp(12px,1.25vw,22px)}
+.tar__can{position:relative;z-index:2;flex:none;display:block;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tar__can img{display:block;height:calc(var(--h)*var(--k));width:auto;max-width:none;transform-origin:50% 100%}
+.tar__can:focus-visible{outline-offset:4px;border-radius:20px}.tar a,.tar button{scroll-margin:12px 0 16px /* a ring reached by a key is seen whole */}
+.tar__shade{position:absolute;z-index:-1;left:-9%;right:-9%;bottom:-11px;height:24px;border-radius:50%;background:radial-gradient(closest-side,#1c1500f2 40%,#3d2e0099 68%,#5a430000)}
+/* the foot of the can in the gloss of the shelf */
+.tar__mirror{position:absolute;z-index:-1;left:0;right:0;top:100%;height:calc(var(--h)*.062);overflow:clip /* only the foot is seen */;opacity:.5;-webkit-mask-image:linear-gradient(#000,#0000);mask-image:linear-gradient(#000,#0000)}
+.tar__mirror span{display:block;transform:scaleY(-1)}
+.tar__n{padding-bottom:clamp(10px,1.1vw,18px);font:500 clamp(15px,1.35vw,20px)/1.2 Inrond,sans-serif}
+.tar__n b{display:block;font:900 clamp(58px,min(9.2vw,var(--h)*.27),176px)/.78 Okna,sans-serif;letter-spacing:-.05em;margin:0 0 .1em -.03em}
+
+/* the edge of the shelf */
+.tar__price{grid-area:2/var(--c);position:relative;display:flex;align-items:center;gap:.16em;margin:0;padding:clamp(26px,2.5vw,46px) 0 clamp(18px,1.7vw,32px);color:#fff;font:900 clamp(46px,6.6vw,128px)/.8 Okna,sans-serif;letter-spacing:-.055em;word-spacing:-.14em;white-space:nowrap}
+.tar__price b{font-weight:900;order:-1}
+.tar__price span{font:500 clamp(14px,1.3vw,21px)/1.2 Inrond,sans-serif;letter-spacing:0;word-spacing:0;color:#d5d6d9}
+.tar__price strong{display:block;font-weight:600;color:var(--lemon)}
+
+.tar__yield{grid-area:3/var(--c);padding-top:clamp(14px,1.5vw,28px);font-size:clamp(15px,1.42vw,24px);font-weight:600;line-height:1.2;letter-spacing:-.018em}
+.tar .tar__get{grid-area:4/var(--c);height:56px;margin-top:clamp(12px,1.1vw,18px);font-size:18px}.tar__get span{display:none}
+.tar__renew{grid-area:5/1/6/4;margin-top:14px;font-size:clamp(15px,1.12vw,18px);line-height:1.4;text-wrap:pretty}
+
+.tar__low{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:calc(var(--gap)*1.5);margin-top:clamp(30px,2.9vw,54px)}
+.tar__tab{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(15px,1.18vw,19px);line-height:1.22}
+.tar__tab tbody tr{border-top:2px solid var(--ink)}
+.tar__tab tr>*{padding:.56em .9em .56em 0;text-align:left;vertical-align:baseline;font-weight:600;text-wrap:balance}
+.tar__tab tr>:first-child{width:27.5%;font-weight:500}
+.tar__tab thead tr>*{padding-top:0;font:900 clamp(24px,2vw,34px)/1 Okna,sans-serif;letter-spacing:-.045em}
+.tar__tab .is-no{font-weight:500;color:#0f151299}
+/* how many answers: tighter rows, the numbers are of one width */
+.tar__tab tbody .tar__talk{border-top:1px solid #0f151233}.tar__tab .tar__talk>*{padding:.32em 0;font-variant-numeric:tabular-nums}.tar__tab tbody .tar__talk--head{border-top:2px solid var(--ink)}.tar__tab .tar__talk--head>*{padding-top:.62em}.tar__tab .tar__talk--head>:first-child{font-weight:600}.tar__tab .tar__talk--head td{visibility:hidden}
+.tar__only{display:none}
+.tar__all{margin-top:.9em;font-size:clamp(14.5px,1.05vw,17px);line-height:1.4;text-wrap:pretty}
+
+/* two price tags of the shop: the first month beside the middle can, three foreign subscriptions beside the big one */
+.tar__tag{position:absolute;z-index:3;left:calc(var(--h)*var(--k)*var(--r) + 14px);top:2%;width:clamp(150px,min(13.4vw,var(--h)*.42),230px);padding:clamp(10px,1vw,18px);background:var(--pink);transform:rotate(-5deg);font:500 clamp(13px,1vw,17px)/1.25 Inrond,sans-serif;box-shadow:0 14px 24px -14px #0f151266}
+.tar__tag b,.tar__vs b{display:block;margin:.1em 0 .14em;font:900 clamp(34px,min(3.4vw,var(--h)*.105),60px)/.86 Okna,sans-serif;letter-spacing:-.05em;word-spacing:-.14em}
+.tar__vs{position:absolute;z-index:1;right:var(--pad);top:calc(var(--top) + clamp(14px,1.5vw,28px));width:calc((100vw - 2*var(--pad) - 2*var(--gap))/3 - var(--h)*.4344 - clamp(8px,.9vw,16px));padding:clamp(10px,.95vw,17px);background:var(--sky);transform:rotate(3deg);font:500 clamp(12.5px,.98vw,17px)/1.25 Inrond,sans-serif;box-shadow:0 14px 24px -14px #0f151266}
+
+.tar__us{display:block;margin-top:.42em;font-size:1.2em;font-weight:600;line-height:1.2}
+
+/* free, a top-up, Ultra */
+.tar__more{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.tar__more h3{display:flex;align-items:baseline;gap:.26em;font:900 clamp(30px,3.2vw,60px)/.9 Okna,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.tar__more small{font:600 clamp(15px,1.42vw,24px)/1 Inrond,sans-serif;letter-spacing:-.018em}
+.tar__more p{margin-top:.55em;font-size:clamp(15px,1.15vw,19px);line-height:1.38;text-wrap:pretty}
+.tar__more a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:clamp(16px,1.18vw,19px);text-underline-offset:5px;text-decoration-thickness:2px;transition:opacity .12s}.tar__more a:active{opacity:.6}
+.tar__foot{margin-top:clamp(22px,2vw,36px);font-size:clamp(13px,.93vw,15px);line-height:1.4;text-wrap:pretty}
+@media(hover:hover) and (pointer:fine){.tar__more a:hover{text-decoration-thickness:4px}}
+
+/* a low window: the first-month tag is wide and short, so the number under it stays clear */
+@media(min-width:1001px) and (max-height:740px),(min-width:1500px) and (max-height:860px){.tar{scroll-margin-top:calc(14px - var(--top))}.tar__tag{top:-13%;width:204px;padding:9px 12px 10px}}
+/* side by side one button is solid, the one of the middle can */
+@media(min-width:861px){.tar__deal{display:none}}
+@media(min-width:700px){.tar__plan:not([data-plan=plus]) .tar__get{background:none;color:var(--ink);box-shadow:inset 0 0 0 2.5px var(--ink)}}
+@media(min-width:700px) and (hover:hover) and (pointer:fine){.tar__plan:not([data-plan=plus]) .tar__get:hover{background:#0f151214}}
+
+/* one column of text: the table takes the whole width, the comparison is a band under it */
+@media(max-width:1000px){
+  .tar__low{display:block}
+  .tar__vs{position:static;width:auto;margin:26px 0 0;padding:16px 16px 17px;transform:none;font-size:17px;line-height:1.3;box-shadow:none}.tar__vs b{display:inline-block;margin:.16em .1em .1em 0;font-size:min(12.4vw,64px)}.tar__us{margin:.1em 0 0;font-size:1.18em}
+}
+/* a tablet: the cans are taller, the free plan, the top-up and Ultra stand in the columns of the cans */
+@media(min-width:700px) and (max-width:1000px){
+  .tar{--h:clamp(272px,min(39vw,100svh - 346px),400px);--top:calc(60px + 44px);padding-bottom:60px}
+  .tar h2{font-size:calc(var(--h)*.25)}
+  .tar__n{width:min-content}.tar__tag{width:142px}
+  .tar__yield{text-wrap:balance}
+  .tar__vs{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.4em;font-size:16px}.tar__vs b{font-size:6.4vw}.tar__us{flex:0 0 100%}
+  .tar__more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--gap);margin-top:34px}.tar__more h3{flex-wrap:wrap;row-gap:.24em;font-size:clamp(30px,4.6vw,44px)}.tar__more small{flex:0 0 100%}
+}
+/* the first month: a tag beside the middle can, and where there is no room for it a band under the buttons */
+@media(max-width:860px){.tar{scroll-margin-top:calc(18px - 56px - var(--top)) /* no header there, and the frame leaves 56 px for it */}.tar__tag{display:none}.tar__deal{grid-row:6;grid-column:1/-1;margin-top:16px;padding:12px 14px;background:var(--pink);font-size:16px;line-height:1.3;text-wrap:balance}}
+
+/* phone: the cans fill the width side by side, a can is a tab, the chosen price fills up from the label below */
+@media(max-width:699px){
+  .tar{--h:min((100vw - 2*var(--pad) - 16px)/1.1054,max(250px,100svh - 408px),470px) /* on a low phone the cans are shorter, so the button is seen at once */;--top:calc(48px + 56px);padding-bottom:52px}
+  .tar__grid{grid-template-columns:.3517fr .3193fr .4344fr;column-gap:8px}
+  .tar h2{font-size:calc(var(--h)*.174)}
+  .tar__n{display:none}
+  .tar__spot{justify-content:center}
+  .tar__can::after{content:"";position:absolute;inset:0 0 -80px}
+  .tar__price{flex-direction:column;justify-content:center;gap:5px;height:80px;padding:14px 0 0;margin:0 -4px;font-size:clamp(25px,7.6vw,46px);transition:color .25s}
+  .tar__price::before{content:"";position:absolute;inset:-1px 0;background:var(--lemon);transform:scaleY(0);transform-origin:50% 100%;transition:transform .4s var(--ease)}
+  .tar__plan:first-of-type .tar__price::before{left:calc(4px - var(--pad))}.tar__plan:last-of-type .tar__price::before{right:calc(4px - var(--pad))}
+  .tar__price b,.tar__price span{position:relative;z-index:1}
+  .tar__price span{font-size:14px;line-height:1;transition:color .25s}.tar__price strong{display:none}
+  .tar__plan.is-on .tar__price,.tar__plan.is-on .tar__price span{color:var(--ink)}.tar__plan.is-on .tar__price::before{transform:none}
+  .tar__yield,.tar .tar__get{grid-column:1/-1;display:none}
+  .is-on>.tar__yield{display:block;animation:tar-pour .42s var(--ease)}.tar .is-on>.tar__get{display:flex}
+  .tar__yield{min-height:calc(2.36em + 14px) /* the button keeps its place under all three cans */;padding-top:14px;font-size:clamp(20px,5.7vw,30px);line-height:1.18;text-wrap:balance}
+  .tar .tar__get{width:100%;margin-top:14px;padding:0 12px}.tar__get span{display:inline;white-space:pre}
+  .tar__renew{margin-top:12px;font-size:14.5px}
+  .tar__low{margin-top:22px}
+  .tar__tab,.tar__tab tbody{display:block;font-size:16px}.tar__tab thead{position:absolute;width:1px;height:1px;overflow:clip /* read aloud only */;white-space:nowrap}
+  .tar__tab tbody tr{display:flex;justify-content:space-between;gap:14px}.tar__tab tbody tr:first-child{border:0}.tar__tab tbody tr:first-child>*{padding-top:0}
+  .tar__tab tr>*{flex:auto;padding:.5em 0}.tar__tab tr>:first-child{flex:none;width:auto}
+  .tar__tab td{display:none;text-align:right}
+  [data-on=air] td[data-p=air],[data-on=plus] td[data-p=plus],[data-on=pro] td[data-p=pro]{display:block}
+  /* the lines go through the gap */
+  .tar__tab tbody tr{gap:0}.tar__tab tr>:first-child{padding-right:14px}
+  /* the numbers are short, so all three plans stay in sight, the chosen one is lit */
+  .tar__tab tbody .tar__talk{display:grid;grid-template-columns:minmax(0,1fr) 52px 52px 64px}
+  .tar__tab .tar__talk>*{display:block;padding:.4em 0}.tar__tab .tar__talk td{padding-right:8px;font-weight:500;transition:background-color .25s}.tar__tab .tar__talk--head td{visibility:visible}
+  [data-on=air] .tar__talk [data-p=air],[data-on=plus] .tar__talk [data-p=plus],[data-on=pro] .tar__talk [data-p=pro]{background:#fff9;font-weight:700}
+  .tar__all{margin-top:12px;font-size:14.5px}
+  .tar__more{display:block;margin-top:30px}.tar__more>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between}.tar__more>div+div{margin-top:18px}
+  .tar__more h3{font-size:min(9.4vw,48px)}.tar__more small{font-size:17px}.tar__more p{order:2;flex:0 0 100%;margin-top:-3px;font-size:16px;line-height:1.4}.tar__more h3:nth-last-child(2){padding-bottom:9px}
+  .tar__more a{font-size:17px}.tar__more a span{display:none}
+}
+@keyframes tar-pour{from{clip-path:inset(0 -20px 100%)}to{clip-path:inset(0 -20px -10px)}}
+/* no motion: the frame shortens the transitions of everything to .01 ms, and `all` is the default property, so a new width would pass through a frame of mixed old and new sizes */
+@media(prefers-reduced-motion:reduce){.tar,.tar *,.tar *::before,.tar *::after{transition-property:none!important}}
 
 /* modeli */
 .mod{--g:8px;--kh:clamp(66px,5.3vw,98px);--edge:clamp(16px,1.5vw,28px);--r:15px;--cp:clamp(14px,1.35vw,26px);--ph:calc(3*var(--kh) + 2*var(--g) - 32px) /* the height of the pictures on the screen */;padding-top:clamp(150px,15vw,250px);scroll-margin-top:calc(24px - clamp(150px,15vw,250px)) /* the link of the menu brings the heading and the whole keyboard */}
@@ -2149,15 +2152,15 @@ body>.sb-menu{top:0;left:0} /* a closed menu of the kit must not lengthen the pa
 <symbol id="l-pixverse" viewBox="0 0 24 24" fill="none"><path fill="url(#l-pixverse-g-a)" d="M10.998 23.837L5 21.015V5.569c0-.733.32-1.547.84-2.065l1.386-1.387 6.064 19.729c.426 1.377-.987 2.605-2.292 1.991z" /><path fill="url(#l-pixverse-g-b)" d="M19.36 8.43L12.517.905A2.765 2.765 0 008.517.81L5.84 3.504c-.511.584-.803 1.198-.803 1.93V20.88l13.699-8.219a2.765 2.765 0 00.623-4.23" /><defs><linearGradient id="l-pixverse-g-a" gradientUnits="userSpaceOnUse" x1="-5.894" x2="13.185" y1="5.53" y2="23.781"><stop stop-color="#FE9E58" /><stop offset=".396" stop-color="#E470EC" /><stop offset="1" stop-color="#442FBA" /></linearGradient><linearGradient id="l-pixverse-g-b" gradientUnits="userSpaceOnUse" x1="15.931" x2="-3.149" y1="5.396" y2="23.647"><stop stop-color="#FFA052" /><stop offset=".396" stop-color="#E36CFA" stop-opacity=".8" /><stop offset="1" stop-color="#442FBA" stop-opacity=".7" /></linearGradient></defs></symbol></svg>
 <header class="top">
   <a class="brand" href="#top" aria-label="Сабка, наверх">сабка</a>
-  <nav aria-label="Разделы"><a href="#doska">Что умеет</a><a href="#modeli">Нейросети</a><a href="#tarify">Тарифы</a><a href="#voprosy">Вопросы</a></nav>
+  <nav aria-label="Разделы"><a href="#doska">Что умеет</a><a href="#tarify">Тарифы</a><a href="#modeli">Нейросети</a><a href="#voprosy">Вопросы</a></nav>
   <div class="top__end"><a href="https://sabka.pro/chat?auth=login">Войти</a><a class="btn" href="https://sabka.pro/chat?auth=register">Начать</a></div>
 </header>
-<div class="bar" id="bar" inert><a class="brand" href="#top" aria-label="Сабка, наверх">сабка</a><nav aria-label="Разделы, строка сверху"><a href="#doska">Что умеет</a><a href="#modeli">Нейросети</a><a href="#tarify">Тарифы</a><a href="#voprosy">Вопросы</a></nav><p>от&nbsp;333&nbsp;₽ в&nbsp;месяц</p><a class="btn" href="https://sabka.pro/chat?auth=register">Начать</a></div>
+<div class="bar" id="bar" inert><a class="brand" href="#top" aria-label="Сабка, наверх">сабка</a><nav aria-label="Разделы, строка сверху"><a href="#doska">Что умеет</a><a href="#tarify">Тарифы</a><a href="#modeli">Нейросети</a><a href="#voprosy">Вопросы</a></nav><p>от&nbsp;333&nbsp;₽ в&nbsp;месяц</p><a class="btn" href="https://sabka.pro/chat?auth=register">Начать</a></div>
 <main id="top">
 <section class="hero">
   <h1>Начни с фразы,<br> закончи сайтом</h1>
   <div class="stage" id="stage" data-open="film">
-    <div class="hero__say"><p>69&nbsp;нейросетей<span class="wide"> в&nbsp;одной подписке</span>: GPT, Claude, Gemini, картинки, видео из&nbsp;твоих фото<span class="wide">, сайты и&nbsp;презентации</span>. <span class="hero__pay"><span>От&nbsp;333&nbsp;₽ в&nbsp;месяц за&nbsp;39&nbsp;из&nbsp;них,</span> <span>с&nbsp;видео от&nbsp;1&nbsp;099&nbsp;₽.</span> <a class="hero__tar hero__tar--two" href="#tarify">Тарифы</a> <span>Без&nbsp;VPN, карта российского банка.</span> <a class="hero__tar hero__tar--one" href="#tarify">Тарифы</a></span></p>
+    <div class="hero__say"><p>Тексты, таблицы<span class="wide"> Excel</span>, презентации, картинки, видео из&nbsp;твоих фото и&nbsp;сайты. 69&nbsp;нейросетей: GPT,&nbsp;Claude,&nbsp;Gemini. <span class="hero__pay"><span>От&nbsp;333&nbsp;₽ в&nbsp;месяц за&nbsp;39&nbsp;из&nbsp;них,</span> <span>с&nbsp;видео от&nbsp;1&nbsp;099&nbsp;₽.</span> <a class="hero__tar hero__tar--two" href="#tarify">Тарифы</a> <span>Без&nbsp;VPN, карта российского банка.</span> <a class="hero__tar hero__tar--one" href="#tarify">Тарифы</a></span></p>
     <div class="hero__go"><a class="btn" href="https://sabka.pro/chat?auth=register">Начать</a><a class="btn btn--line" href="#tarify">Тарифы</a></div></div>
     <div class="win win--pic sb">
       <div class="win__bar"><svg aria-hidden="true"><use href="#i-side-image"/></svg>Картинки<button class="tip" type="button" id="tip"><span class="wide">Перетащи в&nbsp;«Видео»</span><svg class="slim" aria-hidden="true"><use href="#i-animate"/></svg><span class="slim">Оживить</span><svg class="wide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
@@ -2168,7 +2171,7 @@ body>.sb-menu{top:0;left:0} /* a closed menu of the kit must not lengthen the pa
       <div class="sb-keys"><button class="sb-key sb-key--icon" type="button" aria-label="Прикрепить файл" data-say="Своя картинка|Приложи фото, и нейросеть возьмёт его за образец."><svg><use href="#i-attach"/></svg></button><button class="sb-key sb-key--set" type="button" aria-label="Формат и качество" data-say="Формат и качество|Пропорции, число картинок и качество выбираются до запуска, цена видна сразу."><svg style="width:16px;height:16px;margin:0 2px"><use href="#i-settings"/></svg><span>16:9 · ×1 · 1K</span></button><span class="sb-pair"><button class="sb-key" type="button" data-models="image"><svg><use href="#i-gpt"/></svg><span class="sb-model">GPT Image 2.6 Sunburst</span></button></span><button class="sb-key sb-key--icon sb-send" type="submit" aria-label="Создать картинку"><svg><use href="#i-send"/></svg></button></div></form>
     </div>
     <div class="win win--film sb">
-      <div class="win__bar"><svg aria-hidden="true"><use href="#i-side-video"/></svg>Видео</div>
+      <div class="win__bar"><svg aria-hidden="true"><use href="#i-side-video"/></svg>Видео<a class="tip tip--own" href="https://sabka.pro/video">Оживить своё фото</a></div>
       <div class="shot film" id="film">
         <div class="reel reel--kit is-on" role="img" aria-label="Кит выпрыгивает из банки и ныряет обратно"><div class="can" id="can"><img src="../media/okna/kit-cut.webp" width="1000" height="786" alt=""><video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video></div></div>
         <video class="reel" muted playsinline loop preload="none" data-clip="progulka" aria-label="Мужчина ведёт трицератопса на поводке по туманному парку" tabindex="-1"></video>
@@ -2280,55 +2283,6 @@ body>.sb-menu{top:0;left:0} /* a closed menu of the kit must not lengthen the pa
     </div>
   </div>
 </section>
-<section class="sec field field--lemon tar" id="tarify" data-on="plus" aria-labelledby="tar-h">
-  <div class="tar__grid" id="tar-grid">
-    <h2 id="tar-h">Тарифы</h2>
-    <article class="tar__plan" data-plan="air" style="--c:1;--k:.62;--r:.5673">
-      <div class="tar__spot"><button class="tar__can" type="button" aria-label="Банка Air, 0,33 литра"><i class="tar__shade"></i><i class="tar__mirror" aria-hidden="true"><span><img src="../media/okna/banka-air-s.webp" width="514" height="906" alt="" loading="lazy" decoding="async"></span></i><img src="../media/okna/banka-air.webp" srcset="../media/okna/banka-air-s.webp 319w, ../media/okna/banka-air.webp 514w" sizes="(max-width:699px) 28vw, 220px" width="514" height="906" alt="" loading="lazy" decoding="async"></button><p class="tar__n"><b>39</b>нейросетей из&nbsp;69</p></div>
-      <h3 class="tar__price"><span><strong>Air</strong>в&nbsp;месяц</span><b>333&nbsp;₽</b></h3>
-      <p class="tar__yield">Примерно&nbsp;50&nbsp;картинок, видео&nbsp;нет</p>
-      <a class="btn tar__get" href="https://sabka.pro/pricing?plan=sabka-air">Взять Air<span>, 333&nbsp;₽ в&nbsp;месяц</span></a>
-    </article>
-    <article class="tar__plan is-on" data-plan="plus" style="--c:2;--k:.77;--r:.4147">
-      <div class="tar__spot"><button class="tar__can" type="button" aria-label="Банка Plus, 0,5 литра"><i class="tar__shade"></i><i class="tar__mirror" aria-hidden="true"><span><img src="../media/okna/banka-plus-s.webp" width="491" height="1184" alt="" loading="lazy" decoding="async"></span></i><img src="../media/okna/banka-plus.webp" srcset="../media/okna/banka-plus-s.webp 304w, ../media/okna/banka-plus.webp 491w" sizes="(max-width:699px) 26vw, 220px" width="491" height="1184" alt="" loading="lazy" decoding="async"></button><p class="tar__n"><b>62</b>нейросети из&nbsp;69</p><p class="tar__tag">Первый месяц <b>899&nbsp;₽</b>если оплатить в&nbsp;первые сутки после&nbsp;регистрации</p></div>
-      <h3 class="tar__price"><span><strong>Plus</strong>в&nbsp;месяц</span><b>1&nbsp;099&nbsp;₽</b></h3>
-      <p class="tar__yield">Примерно 130&nbsp;картинок или&nbsp;15&nbsp;роликов</p>
-      <a class="btn tar__get" href="https://sabka.pro/pricing?plan=sabka-plus">Взять Plus<span>, 1&nbsp;099&nbsp;₽ в&nbsp;месяц</span></a>
-      <p class="tar__deal"><b>Первый месяц Plus 899&nbsp;₽</b>, если оплатить в&nbsp;первые сутки после&nbsp;регистрации</p>
-    </article>
-    <article class="tar__plan" data-plan="pro" style="--c:3;--k:1;--r:.4344">
-      <div class="tar__spot"><button class="tar__can" type="button" aria-label="Банка Pro, 1 литр"><i class="tar__shade"></i><i class="tar__mirror" aria-hidden="true"><span><img src="../media/okna/banka-pro-s.webp" width="599" height="1379" alt="" loading="lazy" decoding="async"></span></i><img src="../media/okna/banka-pro.webp" srcset="../media/okna/banka-pro-s.webp 371w, ../media/okna/banka-pro.webp 599w" sizes="(max-width:699px) 36vw, 300px" width="599" height="1379" alt="" loading="lazy" decoding="async"></button><p class="tar__n"><b>69</b>все нейросети</p></div>
-      <h3 class="tar__price"><span><strong>Pro</strong>в&nbsp;месяц</span><b>1&nbsp;899&nbsp;₽</b></h3>
-      <p class="tar__yield">Примерно 260&nbsp;картинок или&nbsp;30&nbsp;роликов</p>
-      <a class="btn tar__get" href="https://sabka.pro/pricing?plan=sabka-pro">Взять Pro<span>, 1&nbsp;899&nbsp;₽ в&nbsp;месяц</span></a>
-    </article>
-    <p class="tar__renew">Продлевается раз в&nbsp;30&nbsp;дней. Выключить можно в&nbsp;профиле, доступ останется до&nbsp;конца оплаченного срока. Оплата картой российского банка на&nbsp;странице Т-Банка.</p>
-  </div>
-  <div class="tar__low">
-    <div>
-      <table class="tar__tab" role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Air</th><th role="columnheader" scope="col">Plus</th><th role="columnheader" scope="col">Pro</th></tr></thead><tbody role="rowgroup">
-        <tr class="tar__only" role="row"><th role="rowheader" scope="row">Нейросети</th><td role="cell" data-p="air">39&nbsp;из&nbsp;69</td><td role="cell" data-p="plus">62&nbsp;из&nbsp;69</td><td role="cell" data-p="pro">все&nbsp;69</td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Картинки</th><td role="cell" data-p="air">до&nbsp;2K, по&nbsp;одной</td><td role="cell" data-p="plus">до&nbsp;2K, две&nbsp;сразу</td><td role="cell" data-p="pro">до&nbsp;4K, четыре&nbsp;сразу</td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Видео</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">до&nbsp;8&nbsp;секунд, 720p</td><td role="cell" data-p="pro">до&nbsp;30&nbsp;секунд, у&nbsp;Kling&nbsp;4.5 до&nbsp;45</td></tr>
-        <tr role="row"><th role="rowheader" scope="row">Проекты и&nbsp;память</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">да</td><td role="cell" data-p="pro">да</td></tr>
-        <tr class="tar__talk tar__talk--head" role="row"><th role="rowheader" scope="row">Ответов в&nbsp;месяц, примерно</th><td role="cell" data-p="air">Air</td><td role="cell" data-p="plus">Plus</td><td role="cell" data-p="pro">Pro</td></tr>
-        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Claude Haiku&nbsp;5.5</th><td role="cell" data-p="air">250</td><td role="cell" data-p="plus">680</td><td role="cell" data-p="pro">1&nbsp;300</td></tr>
-        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Gemini 3.8&nbsp;Flash</th><td role="cell" data-p="air">65</td><td role="cell" data-p="plus">170</td><td role="cell" data-p="pro">340</td></tr>
-        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">GPT 6.1&nbsp;Sol</th><td role="cell" data-p="air">23</td><td role="cell" data-p="plus">61</td><td role="cell" data-p="pro">120</td></tr>
-        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Claude Sonnet&nbsp;5.5</th><td role="cell" data-p="air">8</td><td role="cell" data-p="plus">23</td><td role="cell" data-p="pro">47</td></tr>
-        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Claude Opus&nbsp;5.5</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">16</td><td role="cell" data-p="pro">32</td></tr>
-      </tbody></table>
-      <p class="tar__all">Посчитано по&nbsp;обычным диалогам с&nbsp;историей и&nbsp;файлами. Короткий вопрос стоит примерно вдвое меньше. Чат, картинки, видео и&nbsp;агент тратят один баланс.</p>
-      <p class="tar__vs">ChatGPT&nbsp;Plus, Claude&nbsp;Pro и&nbsp;Google&nbsp;AI&nbsp;Pro вместе <b>4&nbsp;965&nbsp;₽</b> в&nbsp;месяц*<span class="tar__us">Сабка Pro 1&nbsp;899&nbsp;₽&nbsp;в&nbsp;месяц</span></p>
-    </div>
-    <div class="tar__more">
-      <div><h3>Бесплатно <small>0&nbsp;₽</small></h3><p>3&nbsp;запроса в&nbsp;день, до&nbsp;10 с&nbsp;подпиской на&nbsp;наш Telegram-канал. 11&nbsp;нейросетей для&nbsp;текста, карта не&nbsp;нужна.</p><a href="https://sabka.pro/chat?auth=register" aria-label="Начать бесплатно">Начать<span>&nbsp;бесплатно</span></a></div>
-      <div><h3>Докупить <small>от&nbsp;100&nbsp;₽</small></h3><p>Лимит кончился раньше срока или&nbsp;подписка не&nbsp;нужна: положи на&nbsp;баланс от&nbsp;100&nbsp;₽, и&nbsp;откроются 39&nbsp;нейросетей Air. Деньги не&nbsp;сгорают.</p></div>
-      <div><h3>Ultra <small>от&nbsp;4&nbsp;490&nbsp;₽ в&nbsp;месяц</small></h3><p>Примерно 660&nbsp;картинок или&nbsp;76&nbsp;роликов в&nbsp;месяц.</p><a href="https://sabka.pro/pricing" aria-label="Выбрать Ultra">Выбрать<span>&nbsp;Ultra</span></a></div>
-    </div>
-  </div>
-  <p class="tar__foot">* Цены с&nbsp;сайтов ChatGPT, Claude и&nbsp;Google (для&nbsp;США) на&nbsp;23.12.2026 при&nbsp;оплате помесячно, без&nbsp;налогов. Курс ЦБ на&nbsp;23.12.2026: 82,7624&nbsp;₽ за&nbsp;доллар. Лимиты у&nbsp;них и&nbsp;у&nbsp;Сабки разные.</p>
-</section>
 <section class="field field--graph dos" id="doska" aria-labelledby="dos-h">
   <h2 id="dos-h">И&nbsp;всё остальное</h2>
   <p class="dos__say">Нажми на&nbsp;плитку, просьба уже написана. Бесплатно: фактчек и&nbsp;мультичат, он&nbsp;тратит три запроса за&nbsp;раз. Остальное с&nbsp;Air за&nbsp;333&nbsp;₽ в&nbsp;месяц, «Оживи&nbsp;фото» с&nbsp;Plus.</p>
@@ -2368,7 +2322,7 @@ body>.sb-menu{top:0;left:0} /* a closed menu of the kit must not lengthen the pa
         <img class="dos-seal" src="../media/covers/doc/seal.webp" width="520" height="520" alt="" loading="lazy" decoding="async"></div>
     </a></li>
     <li class="dos__li" style="--i:5"><a data-t="table" class="dos__t" style="--bg:#35d586" href="https://sabka.pro/chat" data-tool="chat">
-      <h3 class="dos__name">Таблицы</h3><span class="dos__plan">с&nbsp;Air</span><span class="dos__ask" style="max-width:14em">посчитай выручку по&nbsp;месяцам в&nbsp;Excel</span><span class="dos__q" aria-hidden="true">посчитай в&nbsp;Excel</span>
+      <h3 class="dos__name">Таблицы</h3><span class="dos__plan">с&nbsp;Air</span><span class="dos__ask" style="max-width:14em">посчитай выручку по&nbsp;месяцам, Excel прилагаю</span><span class="dos__q" aria-hidden="true">выручка по&nbsp;месяцам в&nbsp;Excel</span>
       <div class="dos__s" aria-hidden="true"><div class="dos__in"><img class="dos-crane" src="../media/covers/table/crane.webp" width="700" height="847" alt="" loading="lazy" decoding="async"></div>
         <i class="dos-rope"></i><i class="dos-rope"></i>
         <div class="dos-rows"><div class="dos-row"><span>Май</span><b>84&nbsp;000</b></div><div class="dos-row"><span>Июнь</span><b>196&nbsp;500</b></div><div class="dos-row"><span>Июль</span><b>312&nbsp;000</b></div><div class="dos-row"><span>Август</span><b>287&nbsp;500</b></div></div>
@@ -2381,6 +2335,60 @@ body>.sb-menu{top:0;left:0} /* a closed menu of the kit must not lengthen the pa
         <div class="dos-astro"><svg><use href="#i-fact-no"/></svg><img src="../media/teksty/astro.webp" width="1280" height="698" alt="" loading="lazy" decoding="async"></div></div>
     </a></li>
   </ul>
+</section>
+<section class="sec field field--lemon tar" id="tarify" data-on="plus" aria-labelledby="tar-h">
+  <div class="tar__grid" id="tar-grid">
+    <h2 id="tar-h">Тарифы</h2>
+    <article class="tar__plan" data-plan="air" style="--c:1;--k:.62;--r:.5673">
+      <div class="tar__spot"><button class="tar__can" type="button" aria-label="Банка Air, 0,33 литра"><i class="tar__shade"></i><i class="tar__mirror" aria-hidden="true"><span><img src="../media/okna/banka-air-s.webp" width="514" height="906" alt="" loading="lazy" decoding="async"></span></i><img src="../media/okna/banka-air.webp" srcset="../media/okna/banka-air-s.webp 319w, ../media/okna/banka-air.webp 514w" sizes="(max-width:699px) 28vw, 220px" width="514" height="906" alt="" loading="lazy" decoding="async"></button><p class="tar__n"><b>39</b>нейросетей из&nbsp;69</p></div>
+      <h3 class="tar__price"><span><strong>Air</strong>в&nbsp;месяц</span><b>333&nbsp;₽</b></h3>
+      <p class="tar__yield">Примерно&nbsp;50&nbsp;картинок, видео&nbsp;нет</p>
+      <a class="btn tar__get" href="https://sabka.pro/pricing?plan=sabka-air">Взять Air<span>, 333&nbsp;₽ в&nbsp;месяц</span></a>
+    </article>
+    <article class="tar__plan is-on" data-plan="plus" style="--c:2;--k:.77;--r:.4147">
+      <div class="tar__spot"><button class="tar__can" type="button" aria-label="Банка Plus, 0,5 литра"><i class="tar__shade"></i><i class="tar__mirror" aria-hidden="true"><span><img src="../media/okna/banka-plus-s.webp" width="491" height="1184" alt="" loading="lazy" decoding="async"></span></i><img src="../media/okna/banka-plus.webp" srcset="../media/okna/banka-plus-s.webp 304w, ../media/okna/banka-plus.webp 491w" sizes="(max-width:699px) 26vw, 220px" width="491" height="1184" alt="" loading="lazy" decoding="async"></button><p class="tar__n"><b>62</b>нейросети из&nbsp;69</p><p class="tar__tag">Первый месяц <b>899&nbsp;₽</b>если оплатить в&nbsp;первые сутки после&nbsp;регистрации</p></div>
+      <h3 class="tar__price"><span><strong>Plus</strong>в&nbsp;месяц</span><b>1&nbsp;099&nbsp;₽</b></h3>
+      <p class="tar__yield">Примерно 130&nbsp;картинок или&nbsp;15&nbsp;роликов по&nbsp;5&nbsp;секунд</p>
+      <a class="btn tar__get" href="https://sabka.pro/pricing?plan=sabka-plus">Взять Plus<span>, 1&nbsp;099&nbsp;₽ в&nbsp;месяц</span></a>
+      <p class="tar__deal"><b>Первый месяц Plus 899&nbsp;₽</b>, если оплатить в&nbsp;первые сутки после&nbsp;регистрации</p>
+    </article>
+    <article class="tar__plan" data-plan="pro" style="--c:3;--k:1;--r:.4344">
+      <div class="tar__spot"><button class="tar__can" type="button" aria-label="Банка Pro, 1 литр"><i class="tar__shade"></i><i class="tar__mirror" aria-hidden="true"><span><img src="../media/okna/banka-pro-s.webp" width="599" height="1379" alt="" loading="lazy" decoding="async"></span></i><img src="../media/okna/banka-pro.webp" srcset="../media/okna/banka-pro-s.webp 371w, ../media/okna/banka-pro.webp 599w" sizes="(max-width:699px) 36vw, 300px" width="599" height="1379" alt="" loading="lazy" decoding="async"></button><p class="tar__n"><b>69</b>все нейросети</p></div>
+      <h3 class="tar__price"><span><strong>Pro</strong>в&nbsp;месяц</span><b>1&nbsp;899&nbsp;₽</b></h3>
+      <p class="tar__yield">Примерно 260&nbsp;картинок или&nbsp;30&nbsp;роликов по&nbsp;5&nbsp;секунд</p>
+      <a class="btn tar__get" href="https://sabka.pro/pricing?plan=sabka-pro">Взять Pro<span>, 1&nbsp;899&nbsp;₽ в&nbsp;месяц</span></a>
+    </article>
+    <p class="tar__renew">Продлевается раз в&nbsp;30&nbsp;дней. Выключить можно в&nbsp;профиле, доступ останется до&nbsp;конца оплаченного срока. Оплата картой российского банка на&nbsp;странице Т-Банка.</p>
+  </div>
+  <div class="tar__low">
+    <div>
+      <table class="tar__tab" role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">Air</th><th role="columnheader" scope="col">Plus</th><th role="columnheader" scope="col">Pro</th></tr></thead><tbody role="rowgroup">
+        <tr class="tar__only" role="row"><th role="rowheader" scope="row">Нейросети</th><td role="cell" data-p="air">39&nbsp;из&nbsp;69</td><td role="cell" data-p="plus">62&nbsp;из&nbsp;69</td><td role="cell" data-p="pro">все&nbsp;69</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Картинки</th><td role="cell" data-p="air">до&nbsp;2K, по&nbsp;одной</td><td role="cell" data-p="plus">до&nbsp;2K, две&nbsp;сразу</td><td role="cell" data-p="pro">до&nbsp;4K, четыре&nbsp;сразу</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Видео</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">до&nbsp;8&nbsp;секунд, 720p</td><td role="cell" data-p="pro">до&nbsp;30&nbsp;секунд, 1080p</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Проекты и&nbsp;память</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">да</td><td role="cell" data-p="pro">да</td></tr>
+        <tr class="tar__talk tar__talk--head" role="row"><th role="rowheader" scope="row">Ответов в&nbsp;месяц, примерно</th><td role="cell" data-p="air">Air</td><td role="cell" data-p="plus">Plus</td><td role="cell" data-p="pro">Pro</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Claude Haiku&nbsp;5.5</th><td role="cell" data-p="air">250</td><td role="cell" data-p="plus">680</td><td role="cell" data-p="pro">1&nbsp;300</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Gemini 3.8&nbsp;Flash</th><td role="cell" data-p="air">65</td><td role="cell" data-p="plus">170</td><td role="cell" data-p="pro">340</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">GPT 6.1&nbsp;Sol</th><td role="cell" data-p="air">23</td><td role="cell" data-p="plus">61</td><td role="cell" data-p="pro">120</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Claude Sonnet&nbsp;5.5</th><td role="cell" data-p="air">8</td><td role="cell" data-p="plus">23</td><td role="cell" data-p="pro">47</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Claude Opus&nbsp;5.5</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">16</td><td role="cell" data-p="pro">32</td></tr>
+        <tr class="tar__talk tar__talk--head" role="row"><th role="rowheader" scope="row">Роликов по&nbsp;5&nbsp;секунд, 720p, в&nbsp;месяц</th><td role="cell" data-p="air">Air</td><td role="cell" data-p="plus">Plus</td><td role="cell" data-p="pro">Pro</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Veo 3.1&nbsp;Lite, по&nbsp;6&nbsp;с</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">20</td><td role="cell" data-p="pro">41</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Kling 4.0&nbsp;Flash</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">13</td><td role="cell" data-p="pro">26</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Grok&nbsp;Imagine Video&nbsp;1.5</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">8</td><td role="cell" data-p="pro">17</td></tr>
+        <tr class="tar__talk" role="row"><th role="rowheader" scope="row">Seedance 2.5</th><td role="cell" class="is-no" data-p="air">нет</td><td role="cell" data-p="plus">5</td><td role="cell" data-p="pro">10</td></tr>
+      </tbody></table>
+      <p class="tar__all">Посчитано по&nbsp;обычным диалогам с&nbsp;историей и&nbsp;файлами. Короткий вопрос стоит примерно вдвое меньше. Чат, картинки, видео и&nbsp;агент тратят один баланс.</p>
+      <p class="tar__vs">ChatGPT&nbsp;Plus, Claude&nbsp;Pro и&nbsp;Google&nbsp;AI&nbsp;Pro вместе <b>4&nbsp;965&nbsp;₽</b> в&nbsp;месяц*<span class="tar__us">Сабка Pro 1&nbsp;899&nbsp;₽&nbsp;в&nbsp;месяц</span></p>
+    </div>
+    <div class="tar__more">
+      <div><h3>Бесплатно <small>0&nbsp;₽</small></h3><p>3&nbsp;запроса в&nbsp;день, до&nbsp;10 с&nbsp;подпиской на&nbsp;наш Telegram-канал. 11&nbsp;нейросетей для&nbsp;текста, карта не&nbsp;нужна. GPT&nbsp;6&nbsp;Luna соберёт презентацию или&nbsp;документ Word.</p><a href="https://sabka.pro/chat?auth=register" aria-label="Начать бесплатно">Начать<span>&nbsp;бесплатно</span></a></div>
+      <div><h3>Докупить <small>от&nbsp;100&nbsp;₽</small></h3><p>Лимит кончился раньше срока или&nbsp;подписка не&nbsp;нужна: положи на&nbsp;баланс от&nbsp;100&nbsp;₽, и&nbsp;откроются 39&nbsp;нейросетей Air. Деньги не&nbsp;сгорают.</p></div>
+      <div><h3>Ultra <small>от&nbsp;4&nbsp;490&nbsp;₽ в&nbsp;месяц</small></h3><p>Примерно 660&nbsp;картинок или&nbsp;76&nbsp;роликов в&nbsp;месяц.</p><a href="https://sabka.pro/pricing" aria-label="Выбрать Ultra">Выбрать<span>&nbsp;Ultra</span></a></div>
+    </div>
+  </div>
+  <p class="tar__foot">* Цены с&nbsp;сайтов ChatGPT, Claude и&nbsp;Google (для&nbsp;США) на&nbsp;23.12.2026 при&nbsp;оплате помесячно, без&nbsp;налогов. Курс ЦБ на&nbsp;23.12.2026: 82,7624&nbsp;₽ за&nbsp;доллар. Лимиты у&nbsp;них и&nbsp;у&nbsp;Сабки разные.</p>
 </section>
 <!-- modeli: «69 нейросетей». A pink keyboard with a dark key for every network from catalog.json; the top row is the plan switch, the yellow screen tells about the pressed key.
      From 1280 it is 12 × 8 with a 9 × 3 screen: four works of the network stand side by side; from 1024 9 × 9 and 4 × 3; narrower one kind of keys at a time, on a phone three in a row -->
@@ -2524,7 +2532,9 @@ body>.sb-menu{top:0;left:0} /* a closed menu of the kit must not lengthen the pa
       <div class="vop__row"><h3><button class="vop__q" type="button" id="vop-q2" aria-expanded="false" aria-controls="vop-a2"><span class="vop__t">Нужен <span class="vop__w">VPN?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a2">Нет. Сайт и&nbsp;оплата работают в&nbsp;России без&nbsp;VPN. Войти можно через Яндекс, VK&nbsp;ID или&nbsp;по&nbsp;почте.</p></div>
       <div class="vop__row" data-taste="claude"><h3><button class="vop__q" type="button" id="vop-q3" aria-expanded="false" aria-controls="vop-a3"><span class="vop__t">Это настоящий <span class="vop__w">Claude?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a3">Да. Под&nbsp;каждым ответом подписано, какая модель его написала.</p></div>
       <div class="vop__row"><h3><button class="vop__q" type="button" id="vop-q4" aria-expanded="false" aria-controls="vop-a4"><span class="vop__t">На&nbsp;сколько <span class="vop__w">хватит?<span class="vop__x"></span></span></span></button></h3><div class="vop__a" id="vop-a4">Чат, картинки, видео и&nbsp;агент тратят один баланс. Примерно в&nbsp;месяц:<span class="vop__sum"><b>Air</b><span>250&nbsp;ответов Claude Haiku&nbsp;5.5 или&nbsp;50&nbsp;картинок</span><b>Plus</b><span>680&nbsp;ответов или&nbsp;130&nbsp;картинок</span><b>Pro</b><span>1&nbsp;300&nbsp;ответов или&nbsp;260&nbsp;картинок</span></span>Посчитано по&nbsp;обычным диалогам с&nbsp;историей и&nbsp;файлами. Короткий вопрос стоит примерно вдвое меньше. Докупить можно от&nbsp;100&nbsp;₽.</div></div>
-      <div class="vop__row"><h3><button class="vop__q" type="button" id="vop-q5" aria-expanded="false" aria-controls="vop-a5"><span class="vop__t">Можно без&nbsp;<span class="vop__w">подписки?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a5">Да. Бесплатно 3&nbsp;запроса в&nbsp;день, до&nbsp;10 с&nbsp;подпиской на&nbsp;наш <span class="vop__w">Telegram-канал:</span> 11&nbsp;нейросетей для&nbsp;текста, карта не&nbsp;нужна. Или положи на&nbsp;баланс от&nbsp;100&nbsp;₽, и&nbsp;откроются 39&nbsp;нейросетей Air. Деньги не&nbsp;сгорают. Видео начинается с&nbsp;Plus.</p></div>
+      <div class="vop__row"><h3><button class="vop__q" type="button" id="vop-q11" aria-expanded="false" aria-controls="vop-a11"><span class="vop__t">Какие файлы можно <span class="vop__w">загрузить?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a11">Excel, Word, PDF, фото и&nbsp;аудио, до&nbsp;10&nbsp;файлов сразу. Презентацию для&nbsp;PowerPoint или&nbsp;документ Word бесплатно соберёт GPT&nbsp;6&nbsp;Luna. Таблицу с&nbsp;формулами, сайт и&nbsp;правки в&nbsp;твоём файле сделает агент, он&nbsp;есть с&nbsp;Air.</p></div>
+      <div class="vop__row"><h3><button class="vop__q" type="button" id="vop-q12" aria-expanded="false" aria-controls="vop-a12"><span class="vop__t">Не&nbsp;выдумает ли&nbsp;она <span class="vop__w">факты?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a12">Может ошибиться, как и&nbsp;любая нейросеть. Если она искала в&nbsp;интернете, под&nbsp;ответом стоят ссылки на&nbsp;источники. Кнопка «Фактчек» сверяет главные утверждения с&nbsp;сайтами и&nbsp;показывает цитаты. Важные даты открой по&nbsp;ссылке и&nbsp;проверь.</p></div>
+      <div class="vop__row"><h3><button class="vop__q" type="button" id="vop-q5" aria-expanded="false" aria-controls="vop-a5"><span class="vop__t">Можно без&nbsp;<span class="vop__w">подписки?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a5">Да. Бесплатно 3&nbsp;запроса в&nbsp;день, до&nbsp;10 с&nbsp;подпиской на&nbsp;наш <span class="vop__w">Telegram-канал:</span> 11&nbsp;нейросетей для&nbsp;текста, карта не&nbsp;нужна. GPT&nbsp;6&nbsp;Luna соберёт презентацию или&nbsp;документ Word. Или положи на&nbsp;баланс от&nbsp;100&nbsp;₽, и&nbsp;откроются 39&nbsp;нейросетей Air. Деньги не&nbsp;сгорают. Видео начинается с&nbsp;Plus.</p></div>
       <div class="vop__row" data-taste="gpt"><h3><button class="vop__q" type="button" id="vop-q6" aria-expanded="false" aria-controls="vop-a6"><span class="vop__t">Зачем, если есть <span class="vop__w">ChatGPT?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a6">GPT и&nbsp;Gemini здесь отвечают без&nbsp;VPN, младшие модели бесплатно. Claude и&nbsp;картинки открываются с&nbsp;Air за&nbsp;333&nbsp;₽ в&nbsp;месяц. ChatGPT Plus стоит 1&nbsp;655&nbsp;₽ в&nbsp;месяц: $20 по&nbsp;курсу ЦБ на&nbsp;23.12.2026, без налогов. Сабка&nbsp;Plus стоит 1&nbsp;099&nbsp;₽. Модели и&nbsp;лимиты у&nbsp;сервисов разные.</p></div>
       <div class="vop__row"><h3><button class="vop__q" type="button" id="vop-q7" aria-expanded="false" aria-controls="vop-a7"><span class="vop__t">А&nbsp;если съёмка <span class="vop__w">сорвётся?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a7">Если съёмка сорвалась из-за сбоя, деньги не&nbsp;спишутся. Первые пять секунд после запуска её&nbsp;можно отменить, а&nbsp;цена видна до&nbsp;старта.</p></div>
       <div class="vop__row"><h3><button class="vop__q" type="button" id="vop-q8" aria-expanded="false" aria-controls="vop-a8"><span class="vop__t">Как отключить <span class="vop__w">подписку?<span class="vop__x"></span></span></span></button></h3><p class="vop__a" id="vop-a8">В&nbsp;профиле, там&nbsp;же видна дата следующего платежа. Подписка продлевается раз в&nbsp;30&nbsp;дней. После отключения доступ останется до&nbsp;конца оплаченного срока.</p></div>
@@ -3181,36 +3191,6 @@ vec3 L=vec3(.299,.587,.114);float al=mix(FILL,DOT,k)*smoothstep(0.,.33,abs(dot(b
   new IntersectionObserver((l, o) => { if (built || building) return o.disconnect(); if (l.at(-1).isIntersecting) { finish(); o.disconnect(); } }, { rootMargin: '0px 0px -99% 0px' }).observe(win);
   SB.show(win, async (sig) => { ac?.abort(); ac = new AbortController(); const s = ac.signal; sig.addEventListener('abort', () => ac.abort(), { once: true }); if (!built) { await build(s); await SB.wait(500, s); } else if (!touched) { await SB.wait(500, s); await leap(s); } if (!touched && !tour.done) await tour(s); /* and while nobody touches the page, the whale comes out now and then */ while (!touched) { await SB.wait(5200, s); await leap(s); } }, { at: .3 });
 })();
-/* tarify */
-(() => {
-  const root = document.getElementById('tarify'), grid = document.getElementById('tar-grid'), plans = [...grid.querySelectorAll('.tar__plan')], btns = plans.map((p) => p.querySelector('.tar__can')), cans = btns.map((b) => b.lastElementChild), feet = btns.map((b) => b.querySelector('.tar__mirror img')), shade = btns.map((b) => b.querySelector('.tar__shade'));
-  const UP = 'cubic-bezier(.16,.6,.4,1)', DOWN = 'cubic-bezier(.55,0,.9,.55)', busy = new Set();
-
-  /* the can and its foot in the gloss move as one: the foot is upside down, so it goes the other way by itself */
-  const both = (i, film, o) => [cans[i], feet[i]].map((e) => e.animate(film, o))[0];
-  /* the shelf passes the blow on: neighbours hop, the nearer the higher */
-  const shake = (i, k) => cans.forEach((c, j) => { if (j === i || busy.has(j)) return; const y = 9 * k / Math.abs(i - j), r = (j < i ? -1 : 1) * k; both(j, [{ transform: 'none', easing: UP }, { transform: `translateY(${-y}px) rotate(${r}deg)`, offset: .4, easing: DOWN }, { transform: 'scale(1.012,.988)', offset: .8 }, { transform: 'none' }], { duration: 300 }); });
-  /* k: how high, p: how hard it lands */
-  async function hop(i, k = 1, p = k) {
-    if (busy.has(i) || SB.calm.matches) return; busy.add(i); const y = cans[i].offsetHeight * .15 * k, r = i === 1 ? -3 : 3, T = 700 + 90 * k;
-    const a = both(i, [{ transform: 'none', easing: 'ease-out' }, { transform: 'scale(1.045,.945)', offset: .13, easing: UP }, { transform: `translateY(${-y}px) rotate(${r * k}deg) scale(.985,1.02)`, offset: .46, easing: DOWN }, { transform: `translateY(0) rotate(${r * .3}deg) scale(1,1)`, offset: .74, easing: 'ease-out' }, { transform: 'scale(1.05,.94)', offset: .82, easing: 'ease-in-out' }, { transform: 'scale(.99,1.012)', offset: .92 }, { transform: 'none' }], { duration: T });
-    shade[i].animate([{ transform: 'none', opacity: 1, offset: .13, easing: UP }, { transform: 'scale(.72,.8)', opacity: .34, offset: .46, easing: DOWN }, { transform: 'scale(1.06)', opacity: 1, offset: .76 }, { transform: 'none', opacity: 1 }], { duration: T });
-    setTimeout(() => shake(i, p), T * .74); try { await a.finished; } catch {} busy.delete(i);
-  }
-  const tabs = matchMedia('(max-width:699px)');
-  /* on a phone a can is a tab; on a computer everything is on the screen already and a can only jumps, so a keyboard passes it by */
-  const pick = (i) => { if (i !== undefined) root.dataset.on = plans[i].dataset.plan; plans.forEach((p, j) => { if (i !== undefined) p.classList.toggle('is-on', i === j); const b = btns[j], tab = tabs.matches; b.tabIndex = tab ? 0 : -1; tab ? b.removeAttribute('aria-hidden') : b.setAttribute('aria-hidden', 'true'); tab ? b.setAttribute('aria-pressed', p.classList.contains('is-on')) : b.removeAttribute('aria-pressed'); }); };
-  pick(); tabs.addEventListener('change', () => pick());
-  btns.forEach((b, i) => { b.addEventListener('click', () => { pick(i); hop(i); }); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hop(i); }); });
-  if (SB.calm.matches) return;
-  /* seen for the first time: the cans jump one after another, the bigger the lower and the heavier, and the tags are slapped on anew */
-  const slap = (e, r) => e?.offsetWidth && e.animate([{ transform: `rotate(${r + 9}deg) scale(1.32)`, easing: DOWN }, { transform: `rotate(${r - 2}deg) scale(.95)`, offset: .55, easing: 'ease-out' }, { transform: `rotate(${r}deg)` }], { duration: 320 });
-  SB.show(grid, async (s) => {
-    await Promise.all(cans.map((c) => c.decode?.().catch(() => {}))); await SB.wait(260, s);
-    for (const i of [0, 1, 2]) { hop(i, [1.45, 1.1, .62][i], 1 + i * .35); await SB.wait(330, s); if (i === 1) slap(grid.querySelector('.tar__tag'), -5); }
-    await SB.wait(420, s); if (innerWidth > 1000) slap(root.querySelector('.tar__vs'), 3);
-  }, { at: .25, once: true });
-})();
 /* doska */
 (() => {
 const root = document.getElementById('doska'), $ = (q, e = root) => e.querySelector(q), $$ = (q, e = root) => [...e.querySelectorAll(q)];
@@ -3309,6 +3289,36 @@ SB.show($('.dos__grid'), async (s) => {
   gone(s, () => posters.forEach((o) => o.stop())); await wait(200, s); const met = new Set();
   const line = goal ? [goal, ...posters.filter((o) => o !== goal)] : posters; for (;;) { let any = false; for (const o of line) { if (!o.seen || o.on) continue; any = true; if (met.has(o)) { await Promise.race([o.play(), wait(9000, s)]); await wait(1400, s); } else { met.add(o); o.play(); await wait(o.gap, s); } } if (!any) await wait(300, s); }
 }, { at: .05 });
+})();
+/* tarify */
+(() => {
+  const root = document.getElementById('tarify'), grid = document.getElementById('tar-grid'), plans = [...grid.querySelectorAll('.tar__plan')], btns = plans.map((p) => p.querySelector('.tar__can')), cans = btns.map((b) => b.lastElementChild), feet = btns.map((b) => b.querySelector('.tar__mirror img')), shade = btns.map((b) => b.querySelector('.tar__shade'));
+  const UP = 'cubic-bezier(.16,.6,.4,1)', DOWN = 'cubic-bezier(.55,0,.9,.55)', busy = new Set();
+
+  /* the can and its foot in the gloss move as one: the foot is upside down, so it goes the other way by itself */
+  const both = (i, film, o) => [cans[i], feet[i]].map((e) => e.animate(film, o))[0];
+  /* the shelf passes the blow on: neighbours hop, the nearer the higher */
+  const shake = (i, k) => cans.forEach((c, j) => { if (j === i || busy.has(j)) return; const y = 9 * k / Math.abs(i - j), r = (j < i ? -1 : 1) * k; both(j, [{ transform: 'none', easing: UP }, { transform: `translateY(${-y}px) rotate(${r}deg)`, offset: .4, easing: DOWN }, { transform: 'scale(1.012,.988)', offset: .8 }, { transform: 'none' }], { duration: 300 }); });
+  /* k: how high, p: how hard it lands */
+  async function hop(i, k = 1, p = k) {
+    if (busy.has(i) || SB.calm.matches) return; busy.add(i); const y = cans[i].offsetHeight * .15 * k, r = i === 1 ? -3 : 3, T = 700 + 90 * k;
+    const a = both(i, [{ transform: 'none', easing: 'ease-out' }, { transform: 'scale(1.045,.945)', offset: .13, easing: UP }, { transform: `translateY(${-y}px) rotate(${r * k}deg) scale(.985,1.02)`, offset: .46, easing: DOWN }, { transform: `translateY(0) rotate(${r * .3}deg) scale(1,1)`, offset: .74, easing: 'ease-out' }, { transform: 'scale(1.05,.94)', offset: .82, easing: 'ease-in-out' }, { transform: 'scale(.99,1.012)', offset: .92 }, { transform: 'none' }], { duration: T });
+    shade[i].animate([{ transform: 'none', opacity: 1, offset: .13, easing: UP }, { transform: 'scale(.72,.8)', opacity: .34, offset: .46, easing: DOWN }, { transform: 'scale(1.06)', opacity: 1, offset: .76 }, { transform: 'none', opacity: 1 }], { duration: T });
+    setTimeout(() => shake(i, p), T * .74); try { await a.finished; } catch {} busy.delete(i);
+  }
+  const tabs = matchMedia('(max-width:699px)');
+  /* on a phone a can is a tab; on a computer everything is on the screen already and a can only jumps, so a keyboard passes it by */
+  const pick = (i) => { if (i !== undefined) root.dataset.on = plans[i].dataset.plan; plans.forEach((p, j) => { if (i !== undefined) p.classList.toggle('is-on', i === j); const b = btns[j], tab = tabs.matches; b.tabIndex = tab ? 0 : -1; tab ? b.removeAttribute('aria-hidden') : b.setAttribute('aria-hidden', 'true'); tab ? b.setAttribute('aria-pressed', p.classList.contains('is-on')) : b.removeAttribute('aria-pressed'); }); };
+  pick(); tabs.addEventListener('change', () => pick());
+  btns.forEach((b, i) => { b.addEventListener('click', () => { pick(i); hop(i); }); b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hop(i); }); });
+  if (SB.calm.matches) return;
+  /* seen for the first time: the cans jump one after another, the bigger the lower and the heavier, and the tags are slapped on anew */
+  const slap = (e, r) => e?.offsetWidth && e.animate([{ transform: `rotate(${r + 9}deg) scale(1.32)`, easing: DOWN }, { transform: `rotate(${r - 2}deg) scale(.95)`, offset: .55, easing: 'ease-out' }, { transform: `rotate(${r}deg)` }], { duration: 320 });
+  SB.show(grid, async (s) => {
+    await Promise.all(cans.map((c) => c.decode?.().catch(() => {}))); await SB.wait(260, s);
+    for (const i of [0, 1, 2]) { hop(i, [1.45, 1.1, .62][i], 1 + i * .35); await SB.wait(330, s); if (i === 1) slap(grid.querySelector('.tar__tag'), -5); }
+    await SB.wait(420, s); if (innerWidth > 1000) slap(root.querySelector('.tar__vs'), 3);
+  }, { at: .25, once: true });
 })();
 /* modeli */
 (() => {
