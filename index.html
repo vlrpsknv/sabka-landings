@@ -105,6 +105,47 @@ td,th{padding:5px 28px 5px 0;text-align:left;border-bottom:1px solid #c3c6cc;fon
 th{font-weight:600}
 .tip{position:fixed;z-index:9;left:0;top:0;padding:7px 11px;border-radius:9px;background:var(--ink);color:#fff;font-size:15px;line-height:20px;pointer-events:none;white-space:nowrap}
 
+/* synthetic visitors: four bars, a map of people and pages, their words and the fixes */
+.test{padding-top:136px}
+.test header{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:40px}
+.test header p{font-size:20px;line-height:29px;max-width:60ch;text-wrap:pretty}
+.bars figcaption{margin:0;max-width:none}
+.bars figcaption b{display:block;font-weight:600;font-size:20px;line-height:27px}
+.bars figcaption span{color:var(--soft)}
+.bars ol{display:grid;gap:10px;margin-top:20px}
+.bars li{display:grid;grid-template-columns:172px minmax(0,1fr);align-items:center;height:36px}
+.bars li>span{padding-right:14px;text-align:right;color:var(--soft);font-size:16px;white-space:nowrap}
+.bars i{display:flex;align-items:center;gap:10px;font-style:normal}
+.bars u{display:block;flex:none;width:calc((100% - 92px)*var(--v));height:24px;min-width:3px;border-radius:0 4px 4px 0;background:#a4a8b0}
+.bars u.hot{background:var(--ok)}
+.bars i b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bars details{margin-top:12px}
+.wide{overflow-x:auto /* seven columns are wider than a phone */;padding:3px;margin:-3px}
+.map{margin-top:72px}
+.map__h,.map__r{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,minmax(0,150px));align-items:center;column-gap:16px}
+.map__h{padding:0 14px 8px;color:var(--soft);font-size:16px}
+.map__r{padding:9px 14px;border-radius:12px;transition:background-color .15s}
+.map__r b{display:block;font-weight:600}
+.map__r small,.fix small{display:block;color:var(--soft);font-size:15px;line-height:21px}
+.map__r>span:not(:first-child){display:flex;gap:7px}
+.map i{display:block;flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #8c919a}
+.map i.yes{background:var(--ok);box-shadow:none}
+.map i.none{visibility:hidden}
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin-top:14px;padding:0 14px;color:var(--soft);font-size:16px}
+.key span{display:inline-flex;align-items:center;gap:8px}.key span:last-child{display:inline}.key em{font-style:normal}
+@media(hover:none){.key em{display:none}}
+@media(hover:hover) and (pointer:fine){.map__r:hover{background:#e9eaed}}
+.tip.long{max-width:min(420px,calc(100vw - 16px));white-space:normal;padding:10px 14px}
+.fix{display:grid;gap:18px}
+.fix li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 48px;max-width:1360px}
+.fix p{text-wrap:pretty}
+.said{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px;margin-top:16px;font-size:16px;line-height:23px}
+.said p{margin-top:10px}
+.said small{display:block;color:var(--soft);font-size:15px}
+.said span{display:block;padding-left:16px;position:relative;margin-top:4px}
+.said span::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 2px #8c919a}
+.said span.yes::before{background:var(--ok);box-shadow:none}
+
 .home header,.six header{margin-bottom:28px}
 .home header p,.six header p{font-size:20px;line-height:29px;max-width:60ch;text-wrap:pretty}
 .states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
@@ -128,17 +169,18 @@ figcaption b{display:block;font-weight:600}
 .r{font-size:15px;line-height:21px}
 .r img{width:100%;border-radius:8px;margin-bottom:10px}
 .r a{font-weight:600;font-size:17px}
-.r .take{margin-top:6px;color:var(--ok)}
+.r .take{margin-top:6px;color:var(--ok)}.r .take--no{color:inherit}.r small{display:block;margin-top:6px;font-size:14px;line-height:20px;color:var(--soft)}
 .ask{padding-bottom:140px}
 .ask p{margin-top:16px;font-size:22px;line-height:31px;max-width:62ch;text-wrap:pretty}
 
 @media(max-width:1100px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}.side dl{grid-template-columns:minmax(0,1fr)}.six ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:860px){
   :root{--gut:16px}
-  .top{justify-content:flex-start}.top header,.one header,.home header,.six header,.two,.acc>div>ul li,.pairs,.know ul,.states{grid-template-columns:minmax(0,1fr)}
+  .top{justify-content:flex-start}.top header,.one header,.home header,.six header,.test header,.two,.acc>div>ul li,.pairs,.know ul,.states,.fix li,.said{grid-template-columns:minmax(0,1fr)}
   .three{grid-template-columns:minmax(0,1fr);gap:44px}.three p{min-height:0}.roll{--fh:420px}.how{margin-left:0;width:100%}
   .board,.board--3{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.side{grid-template-columns:minmax(0,1fr);gap:36px;justify-items:center}.roll--m{--fh:480px}
-  .one{padding:72px 0}.met,.home,.know,.six,.refs,.ask{padding-top:88px}
+  .one{padding:72px 0}.met,.home,.know,.six,.refs,.ask,.test{padding-top:88px}
+  .bars li{grid-template-columns:140px minmax(0,1fr)}.bars li>span{font-size:14px;padding-right:8px}.map{margin-top:48px}.map__h,.map__r{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;padding-left:0;padding-right:0}.map__h>span:first-child{display:none}.map__h{font-size:14px;padding-bottom:4px}.map__r{padding:14px 0}.map__r>span:first-child{grid-column:1/-1}.map__r>span:not(:first-child){gap:5px}.map i{width:18px;height:18px}.key{padding:0}
   .chart ol,.chart li{--lab:124px}.axis{margin-left:124px}.chart li>span{font-size:14px;padding-right:8px}
   .six ul,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -149,10 +191,10 @@ figcaption b{display:block;font-weight:600}
 </style></head><body>
 <main>
 <section class="top"><header><h1>Три лендинга новой Сабки</h1><p>Страницы целые, от первого экрана до подвала. Кнопки ведут на sabka.pro. Это черновики, поисковикам они закрыты.</p></header>
-<ul class="three"><li><a class="page" href="7-vitrina.html" aria-label="Открыть «Витрина»"><span class="roll roll--wide" style="--s:76s"><img src="shots/7-vitrina.webp" width="900" height="7553" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:126s"><img src="shots/7-vitrina-m.webp" width="520" height="16380" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Витрина</b></div><p>Стена из 21 инструмента. Пишешь просьбу, стена поворачивается и отдаёт нужный.</p><div class="acts"><a class="btn" href="7-vitrina.html">Открыть</a><a class="btn quiet" href="7-vitrina.html" data-phone>На&nbsp;телефоне</a></div></li>
-<li><a class="page" href="8-chisto.html" aria-label="Открыть «Чисто»"><span class="roll roll--wide" style="--s:86s"><img src="shots/8-chisto.webp" width="900" height="8578" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:126s"><img src="shots/8-chisto-m.webp" width="520" height="16380" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Чисто</b></div><p>Просьба написана как попало, а выходит готовая вещь: фото, сайт, презентация, таблица.</p><div class="acts"><a class="btn" href="8-chisto.html">Открыть</a><a class="btn quiet" href="8-chisto.html" data-phone>На&nbsp;телефоне</a></div></li>
-<li><a class="page" href="9-okna.html" aria-label="Открыть «Окна»"><span class="roll roll--wide" style="--s:68s"><img src="shots/9-okna.webp" width="900" height="6823" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:110s"><img src="shots/9-okna-m.webp" width="520" height="14358" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Окна</b></div><p>Бросаешь картинку в окно «Видео», и из банки выпрыгивает кит. Дальше сайт, слайды и договор.</p><div class="acts"><a class="btn" href="9-okna.html">Открыть</a><a class="btn quiet" href="9-okna.html" data-phone>На&nbsp;телефоне</a></div></li></ul></section>
-<section class="home"><header><h2>После входа</h2><p>«Витрина» становится рабочей главной: то же поле, те же обложки, сверху последние работы. История чатов живёт внутри «Чата».</p></header><div class="states"><figure><a href="7-glavnaya.html" aria-label="Открыть главную после входа"><img src="shots/glavnaya-in.webp" width="900" height="563" alt="" loading="lazy"></a><figcaption><b>Обычный день</b></figcaption></figure><figure><a href="7-glavnaya.html#release" aria-label="Открыть главную в день новинки"><img src="shots/glavnaya-new.webp" width="900" height="563" alt="" loading="lazy"></a><figcaption><b>День новинки</b></figcaption></figure></div></section>
+<ul class="three"><li><a class="page" href="vitrina/" aria-label="Открыть «Витрина»"><span class="roll roll--wide" style="--s:94s"><img src="shots/7-vitrina.webp" width="900" height="9384" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:126s"><img src="shots/7-vitrina-m.webp" width="520" height="16380" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Витрина</b></div><p>Стена из 21 инструмента. Пишешь просьбу, стена поворачивается и отдаёт нужный.</p><div class="acts"><a class="btn" href="vitrina/">Открыть</a><a class="btn quiet" href="vitrina/" data-phone>На&nbsp;телефоне</a></div></li>
+<li><a class="page" href="chisto/" aria-label="Открыть «Чисто»"><span class="roll roll--wide" style="--s:90s"><img src="shots/8-chisto.webp" width="900" height="9013" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:126s"><img src="shots/8-chisto-m.webp" width="520" height="16380" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Чисто</b></div><p>Просьба написана как попало, а выходит готовая вещь: фото, сайт, презентация, таблица.</p><div class="acts"><a class="btn" href="chisto/">Открыть</a><a class="btn quiet" href="chisto/" data-phone>На&nbsp;телефоне</a></div></li>
+<li><a class="page" href="okna/" aria-label="Открыть «Окна»"><span class="roll roll--wide" style="--s:70s"><img src="shots/9-okna.webp" width="900" height="7014" alt="" decoding="async"></span><span class="roll roll--phone" style="--s:125s"><img src="shots/9-okna-m.webp" width="520" height="16284" alt="" loading="lazy" decoding="async"></span></a><div class="name"><b>Окна</b></div><p>Бросаешь картинку в окно «Видео», и из банки выпрыгивает кит. Дальше сайт, слайды и договор.</p><div class="acts"><a class="btn" href="okna/">Открыть</a><a class="btn quiet" href="okna/" data-phone>На&nbsp;телефоне</a></div></li></ul></section>
+<section class="home"><header><h2>После входа</h2><p>«Витрина» становится рабочей главной: то же поле, те же обложки, сверху последние работы. История чатов живёт внутри «Чата».</p></header><div class="states"><figure><a href="posle-vhoda/" aria-label="Открыть главную после входа"><img src="shots/glavnaya-in.webp" width="900" height="563" alt="" loading="lazy"></a><figcaption><b>Обычный день</b></figcaption></figure><figure><a href="posle-vhoda/#release" aria-label="Открыть главную в день новинки"><img src="shots/glavnaya-new.webp" width="900" height="563" alt="" loading="lazy"></a><figcaption><b>День новинки</b></figcaption></figure></div></section>
 <section class="six"><header><h2>Шесть концепций</h2><p>С них началось: у каждой готов только первый экран.</p></header><ul><li><a href="1-dom.html"><img src="shots/1-dom.webp" width="1440" height="900" alt="" loading="lazy"><b>Дом</b></a></li><li><a href="2-zabeg.html"><img src="shots/2-zabeg.webp" width="1440" height="900" alt="" loading="lazy"><b>Забег</b></a></li><li><a href="3-afisha.html"><img src="shots/3-afisha.webp" width="1440" height="900" alt="" loading="lazy"><b>Афиша</b></a></li><li><a href="4-karta.html"><img src="shots/4-karta.webp" width="1440" height="900" alt="" loading="lazy"><b>Карта</b></a></li><li><a href="5-delo.html"><img src="shots/5-delo.webp" width="1440" height="900" alt="" loading="lazy"><b>Одно дело</b></a></li><li><a href="6-komanda.html"><img src="shots/6-komanda.webp" width="1440" height="900" alt="" loading="lazy"><b>Команда</b></a></li></ul></section>
 </main>
 <script>
