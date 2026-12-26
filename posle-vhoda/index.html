@@ -660,7 +660,7 @@ addEventListener('pagereveal', e => { const t = e.viewTransition, c = document.d
     <div class="wall-box">
       <section class="ban" id="ban" data-film="../media/skoro/anime" data-at="0" data-hold="../media/skoro/anime-last.webp" aria-labelledby="ban-t" hidden>
         <div class="pic"><img src="../media/skoro/anime-first.webp" width="1764" height="1176" alt=""></div>
-        <div class="words"><span class="badge">новинка</span><h2 id="ban-t">Аниме-студия открыта</h2><p>Героя соберёшь сам, сцену опишешь словами.</p><button class="go" type="button" data-tool="anime">Открыть студию</button></div>
+        <div class="words"><span class="badge">новинка</span><h2 id="ban-t">Аниме-студия открыта</h2><p>Соберёшь героя, сцену опишешь словами.</p><button class="go" type="button" data-tool="anime">Открыть студию</button></div>
       </section>
       <h2 class="vh">Инструменты</h2><ul class="wall" id="wall"></ul>
       <h2 class="soon-t">Скоро</h2><ul class="wall" id="soon"></ul>
@@ -753,7 +753,7 @@ smeta.xlsx — смета: аренда, ремонт, оборудование,
     chat: [['auto', 'Авто', 'Быстрая модель на каждый день'], ['gpt', 'GPT 6 Luna', 'OpenAI, есть в бесплатном чате'], ['gpt', 'GPT 6.3 Astra', 'Флагман OpenAI, с тарифа Pro'], ['claude', 'Claude Sonnet 5.6', 'Anthropic, с тарифа Air'], ['claude', 'Claude Opus 5.6', 'Флагман Anthropic, с тарифа Plus'], ['gemini', 'Gemini 3.8 Flash', 'Код, рассуждения, длинные файлы'], ['grok', 'Grok 4.3', 'Рассуждает по шагам, видит картинки'], ['perplexity', 'Perplexity Sonar', 'Ответы с поиском в интернете']],
     agent: [['agent', 'Авто', 'Модель подберётся сама'], ['claude', 'Claude Sonnet 5.5', 'Код и повседневные задачи'], ['claude', 'Claude Haiku 5.5', 'Быстрая, для простых задач']],
     image: [['nano', 'Nano Banana 3', 'Картинки до 2K'], ['gpt', 'GPT Image 2.6 Sunburst', 'Точный текст на картинке']],
-    video: [['seedance', 'Seedance 2.5', 'На Plus до 8 с, на Pro до 30 с'], ['kling', 'Kling 4.5', 'Со звуком, на Pro до 45 с'], ['pixverse', 'PixVerse V7', 'Со звуком, на Pro до 1080p']],
+    video: [['seedance', 'Seedance 2.5', 'На Plus до 8 с, на Pro до 30 с'], ['kling', 'Kling 4.5', 'Со звуком, на Pro до 30 с'], ['pixverse', 'PixVerse V7', 'Со звуком, на Pro до 1080p']],
   };
   /* the live catalogue: [maker, name, id, from which plan: 0 Air, 1 Plus, 2 Pro, 1 if it is in the free chat]. The lists above go on with the rest of it: as many names as the page promises.
      <html data-plan="plus">: the visitor already pays, so the list speaks only of what is still closed for him */
@@ -768,6 +768,8 @@ smeta.xlsx — смета: аренда, ремонт, оборудование,
   const COUNT = { chat: 'для текста', image: 'для картинок', video: 'для видео' };
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
   const icon = (n) => `<svg aria-hidden="true"><use href="#${n.startsWith('l-') ? n : 'i-' + n}"/></svg>`;
+  /* where an element stands on the screen. Safari before 26.4 answers for an element under CSS `zoom` as if there were no zoom */
+  let raw; const rect = (e) => { if (raw === undefined) { const d = el('div'); d.style.cssText = 'position:absolute;visibility:hidden;width:10px;height:10px;zoom:2'; document.documentElement.append(d); raw = d.getBoundingClientRect().width < 15; d.remove(); } const r = e.getBoundingClientRect(); if (!raw) return r; let z = 1; for (let n = e; n; n = n.parentElement) z *= +getComputedStyle(n).zoom || 1; return new DOMRect((r.left + scrollX) * z - scrollX, (r.top + scrollY) * z - scrollY, r.width * z, r.height * z); };
   /* sheet */
   const sheet = el('dialog', 'sb sb-sheet', `<button class="sb-x" type="button" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button><h2></h2><p></p><div class="sb-bubble" hidden></div><a class="sb-go" href="${GO}">Войти или создать аккаунт</a><p class="sb-note">Яндекс, VK ID или почта. Карта не нужна.</p>`);
   sheet.setAttribute('aria-labelledby', 'sb-sheet-t'); sheet.querySelector('h2').id = 'sb-sheet-t';
@@ -788,7 +790,7 @@ smeta.xlsx — смета: аренда, ремонт, оборудование,
     const cur = key.querySelector('.sb-model')?.textContent || key.textContent.trim();
     const list = M[key.dataset.models], many = COUNT[key.dataset.models]; menu.innerHTML = (many ? `<p class="sb-menu__n">${CAT[key.dataset.models].length} ${CAT[key.dataset.models].length % 10 === 1 && CAT[key.dataset.models].length % 100 !== 11 ? 'нейросеть' : CAT[key.dataset.models].length % 10 > 1 && CAT[key.dataset.models].length % 10 < 5 && (CAT[key.dataset.models].length < 10 || CAT[key.dataset.models].length > 20) ? 'нейросети' : 'нейросетей'} ${many}</p>` : '') + list.map(([i, n, d]) => `<button type="button" role="menuitemradio" aria-checked="${n === cur}">${icon(i)}<span><b>${n}</b><small>${d}</small></span>${HAS >= 0 && NEED[n] > HAS ? `<span class="sb-lock">нужен ${TARIFF[NEED[n]].split(',')[0]}</span>` : ''}</button>`).join('');
     [...menu.querySelectorAll('button')].forEach((b, k) => { b.onclick = () => { const [i, n] = list[k]; key.innerHTML = `${icon(i)}<span class="sb-model">${n}</span>`; close(true); key.dispatchEvent(new CustomEvent('sb:model', { bubbles: true, detail: n })); }; });
-    menu.style.maxHeight = ''; const r = key.getBoundingClientRect(), w = menu.offsetWidth, x = Math.max(12, Math.min(innerWidth - w - 12, r.right - w));
+    menu.style.maxHeight = ''; const r = rect(key), w = menu.offsetWidth, x = Math.max(12, Math.min(innerWidth - w - 12, r.right - w));
     const full = menu.offsetHeight, above = r.top - 16, below = innerHeight - r.bottom - 16, up = full <= above || above > below, h = Math.min(full, 436, up ? above : below); menu.style.maxHeight = h + 'px'; menu.scrollTop = 0; // a low window: the list stays inside it and scrolls
     menu.classList.toggle('is-below', !up); menu.style.setProperty('--ox', Math.round(r.left + r.width / 2 - x) + 'px');
     menu.style.left = x + scrollX + 'px'; menu.style.top = (up ? r.top - h - 8 : r.bottom + 8) + scrollY + 'px'; menu.classList.add('is-open');
@@ -846,7 +848,7 @@ smeta.xlsx — смета: аренда, ремонт, оборудование,
     });
     f.querySelectorAll('[data-models]').forEach((k) => { k.setAttribute('aria-haspopup', 'menu'); k.setAttribute('aria-expanded', 'false'); });
   });
-  window.sbKit = { say, sync, send, agent, keep, planOf: (n) => PLAN[n] || '', plan: (f) => PLAN[f.querySelector('.sb-model')?.textContent] || '', set(f, o) { const t = f.querySelector('.sb-field'); if (o.tool) f.dataset.tool = o.tool; if (o.placeholder != null) t.placeholder = o.placeholder; if (o.text != null) t.value = o.text; sync(f); }, icon };
+  window.sbKit = { say, sync, send, agent, keep, rect, planOf: (n) => PLAN[n] || '', plan: (f) => PLAN[f.querySelector('.sb-model')?.textContent] || '', set(f, o) { const t = f.querySelector('.sb-field'); if (o.tool) f.dataset.tool = o.tool; if (o.placeholder != null) t.placeholder = o.placeholder; if (o.text != null) t.value = o.text; sync(f); }, icon };
 })();
 
 </script>
@@ -874,11 +876,11 @@ smeta.xlsx — смета: аренда, ремонт, оборудование,
     { id: 'fact', word: 'Фактчек', say: 'Проверь, правда ли, что ' },
     { id: 'edit', word: 'Редактор', plan: 0, kind: 'image', photo: true, say: 'Убери с моего фото ' },
     { id: 'modeli', word: '69 нейросетей' },
-    { id: 'anime', word: 'Аниме-студия', at: .6, ms: 2300, skip: '2.9 4.25', kind: 'anime', say: 'Гитаристка рвёт струны на сцене', soon: ['Аниме-студия скоро откроется', 'Героя соберёшь сам: лицо, волосы, рисовка. Сцену опишешь словами.'] },
+    { id: 'anime', word: 'Аниме-студия', at: .6, ms: 2300, skip: '2.9 4.25', kind: 'anime', say: 'Гитаристка рвёт струны на сцене', soon: ['Аниме-студия скоро откроется', 'Соберёшь героя: лицо, волосы, рисовка. Сцену опишешь словами.'] },
     { id: 'montage', word: 'Монтаж', at: 5.2, soon: ['Монтаж скоро откроется', 'Вырежет повторы и паузы, поставит заголовок и субтитры. Правки пишешь словами.'] },
     { id: 'double', word: 'Повтори движение', at: 4.8, soon: ['«Повтори движение» скоро откроется', 'Человек с твоего фото повторит движения из ролика.'] },
     { id: 'talk', word: 'Говорящее фото', at: 1.6, soon: ['«Говорящее фото» скоро откроется', 'Портрет скажет твои слова.'] },
-    { id: 'ad', word: 'Реклама товара', at: 6.2, soon: ['«Реклама товара» скоро откроется', 'Фото товара станет роликом.'] },
+    { id: 'ad', word: 'Реклама товара', at: 6.2, soon: ['«Реклама товара» скоро откроется', 'Хватит одного фото товара, писать ничего не&nbsp;нужно.'] },
     { id: 'style', word: 'Новый стиль', at: 6.2, soon: ['«Новый стиль» скоро откроется', 'Твой ролик станет аниме, пластилином или комиксом.'] },
     { id: 'sharp', word: 'Улучшить качество', at: .4, soon: ['«Улучшить качество» скоро откроется', 'Мелкий мутный ролик станет большим и чётким.'] },
     { id: 'next', word: 'Продолжение', at: 8.3, soon: ['«Продолжение» скоро откроется', 'Ролик пойдёт дальше последнего кадра. Что случится потом, скажешь словами.'] },
